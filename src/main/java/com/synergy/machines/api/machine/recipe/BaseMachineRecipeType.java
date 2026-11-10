@@ -2,6 +2,8 @@ package com.synergy.machines.api.machine.recipe;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import com.devdyna.cakesticklib.api.recipe.recipeType.BaseRecipeType;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.api.machine.*;
@@ -11,13 +13,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Recipe<T> {
+public abstract class BaseMachineRecipeType<T extends RecipeInput> extends BaseRecipeType<T> {
 
     protected int ticks;
     protected int energy;
@@ -165,18 +168,8 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
     }
 
     @Override
-    public boolean showNotification() {
-        return true;
-    }
-
-    @Override
-    public String group() {
-        return getMachine().id();
-    }
-
-    @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.create(x.itemIngredient(getMachine().item().get()));
+    public ItemLike getToastIcon() {
+        return getMachine().item().get();
     }
 
     @Override
@@ -191,13 +184,14 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
         return getMachine().recipe().getType();
     }
 
-    public ItemStack getToastSymbol() {
-        return x.item(getMachine().block().get());
-    }
-
     @Override
     public RecipeSerializer<? extends Recipe<T>> getSerializer() {
         return getMachine().recipe().getSerializer();
+    }
+
+    @Override
+    public String group() {
+        return getMachine().id();
     }
 
 }
