@@ -131,6 +131,16 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
         }
 
         @Override
+        protected int getScaledArrowProgress() {
+                return menu.getScaledArrowProgress();
+        }
+
+        @Override
+        protected boolean whenAnimateArrow() {
+                return menu.isCrafting();
+        }
+
+        @Override
         protected void renderArrow(GuiGraphicsExtractor guiGraphics) {
 
                 guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
@@ -140,7 +150,7 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
                                 24, 16,
                                 24, 16);
 
-                if (this.whenAnimateArrow()) {
+                if (whenAnimateArrow()) {
                         guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
                                         x.rl(MODULE_ID, "textures/gui/container/progress/on.png"),
                                         this.getLeftPos() + 73, this.getTopPos() + 35,
