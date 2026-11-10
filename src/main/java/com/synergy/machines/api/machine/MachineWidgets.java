@@ -431,7 +431,7 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
         }
 
         default void renderProgressBar(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int xo, int yo,
-                        ProgressColor c, boolean whenRender, int scaledProgress, String id, int getRemainProgress) {
+                        ProgressColor c, boolean whenRender, int scaledProgress, String id, int remain) {
 
                 graphics.blit(RenderPipelines.GUI_TEXTURED,
                                 x.rl(MODULE_ID, "textures/gui/container/widgets/progress/base.png"),
@@ -456,12 +456,12 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                                         8, 72,
                                         40, 72);
 
-                renderDebugSlotTooltip(graphics, mouseX, mouseY, 8, 72, xo, yo, List.of(
+                renderDebugSlotTooltip(graphics, mouseX, mouseY, 8, 72, xo-1, yo, List.of(
                                 Component.translatable(MODULE_ID + ".gui.progress." + id + ".title"),
                                 Component.translatable(MODULE_ID + ".gui.progress.eta",
-                                                (getRemainProgress <= 0
+                                                (remain <= 0
                                                                 ? TipColors.YELLOW + "Standby"
-                                                                : TipColors.GREEN + getRemainProgress
+                                                                : TipColors.GREEN + remain
                                                                                 + " ticks"))),
                                 "progress." + id + ".debug");
         }
