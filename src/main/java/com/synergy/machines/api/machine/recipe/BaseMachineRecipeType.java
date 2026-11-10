@@ -50,76 +50,108 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
         return NonNullList.copyOf(list);
     }
 
+    public boolean restrictOrder() {
+        return false;
+    }
+
     @Override
     public boolean matches(T r, Level level) {
 
-        var items = getRecipeItemsInput(r);
+        var itemStored = getMachineItems();
+        var itemRecipe = getRecipeItemsInput(r);
 
-        if (!getMachineItems().isEmpty()) {
+        if (!itemRecipe.isEmpty()) {
 
-            if (items.isEmpty())
+            if (itemStored.isEmpty())
                 return false;
 
-            var copy = new ArrayList<Integer>(items.stream().map(ItemStack::getCount).toList());
+            if (restrictOrder()) {
 
-            for (var stored : getMachineItems()) {
-
-                var required = stored.count();
-
-                for (var i = 0; i < items.size(); i++) {
-
-                    if (required <= 0)
-                        break;
-
-                    if (copy.get(i) <= 0)
-                        continue;
-
-                    if (!stored.ingredient().test(items.get(i)))
-                        continue;
-
-                    var extracted = Math.min(required, copy.get(i));
-
-                    required -= extracted;
-                    copy.set(i, copy.get(i) - extracted);
-                }
-
-                if (required > 0)
+                if (itemRecipe.size() < itemStored.size())
                     return false;
+
+                for (var i = 0; i < itemStored.size(); i++)
+                    if (!itemStored.get(i).test(itemRecipe.get(i)))
+                        return false;
+
+            } else {
+
+                var copy = new ArrayList<Integer>(
+                        getRecipeItemsInput(r).stream().map(ItemStack::getCount).toList());
+
+                for (var slot : getMachineItems()) {
+
+                    var required = slot.count();
+
+                    for (var i = 0; i < getRecipeItemsInput(r).size(); i++) {
+
+                        if (required <= 0)
+                            break;
+
+                        if (copy.get(i) <= 0)
+                            continue;
+
+                        if (!slot.ingredient().test(getRecipeItemsInput(r).get(i)))
+                            continue;
+
+                        var extracted = Math.min(required, copy.get(i));
+
+                        required -= extracted;
+                        copy.set(i, copy.get(i) - extracted);
+                    }
+
+                    if (required > 0)
+                        return false;
+                }
             }
         }
 
-        var fluids = getRecipeFluidsInput(r);
+        var fluidRecipe = getRecipeFluidsInput(r);
+        var fluidStored = getMachineFluids();
 
-        if (!getMachineFluids().isEmpty()) {
+        if (!fluidRecipe.isEmpty()) {
 
-            if (fluids.isEmpty())
+            if (fluidStored.isEmpty())
                 return false;
 
-            var copy = new ArrayList<Integer>(fluids.stream().map(FluidStack::getAmount).toList());
+            if (restrictOrder()) {
 
-            for (var stored : getMachineFluids()) {
-
-                var required = stored.amount();
-
-                for (var i = 0; i < fluids.size(); i++) {
-
-                    if (required <= 0)
-                        break;
-
-                    if (copy.get(i) <= 0)
-                        continue;
-
-                    if (!stored.ingredient().test(fluids.get(i)))
-                        continue;
-
-                    var extracted = Math.min(required, copy.get(i));
-
-                    required -= extracted;
-                    copy.set(i, copy.get(i) - extracted);
-                }
-
-                if (required > 0)
+                if (fluidRecipe.size() < fluidStored.size())
                     return false;
+
+                for (int i = 0; i < fluidStored.size(); i++)
+                    if (!fluidStored.get(i).test(fluidRecipe.get(i)))
+                        return false;
+
+            } else {
+
+                var copy = new ArrayList<Integer>(
+                        fluidRecipe.stream().map(FluidStack::getAmount).toList());
+
+                for (var tank : fluidStored) {
+
+                    var required = tank.amount();
+
+                    for (var i = 0; i < fluidRecipe.size(); i++) {
+
+                        if (required <= 0)
+                            break;
+
+                        if (copy.get(i) <= 0)
+                            continue;
+
+                        if (!tank.ingredient().test(fluidRecipe.get(i)))
+                            continue;
+
+                        var extracted = Math.min(required, copy.get(i));
+
+                        required -= extracted;
+                        copy.set(i, copy.get(i) - extracted);
+                    }
+
+                    if (required > 0)
+                        return false;
+                }
             }
         }
 
@@ -154,6 +186,7 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
 
     public abstract MachineType<? extends BaseMachineBlock, ? extends BaseMachineBE, ? extends BaseMachineMenu, ? extends BaseMachineRecipeType<T>> getMachine();
 
+    @Override
     public RecipeType<? extends Recipe<T>> getType() {
         return getMachine().recipe().getType();
     }
