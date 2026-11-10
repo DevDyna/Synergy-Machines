@@ -45,8 +45,6 @@ public class AlloySmelterBE extends BaseMachineBE {
         return new AlloySmelterMenu(i, inventory, this, getContainerData());
     }
 
-    Optional<RecipeHolder<AlloySmelterRecipeType>> saved_recipe = null;
-
     @Override
     public List<Integer> getInputSlotIndex() {
         return List.of(INPUT_SLOT, SECONDARY_INPUT);
@@ -61,30 +59,31 @@ public class AlloySmelterBE extends BaseMachineBE {
         return List.of(OUTPUT_SLOT);
     }
 
-    public ItemStack getInput() {
+    public int getInput() {
         return invertedRecipe
-                ? getStackInSlot(INPUT_SLOT)
-                : getStackInSlot(SECONDARY_INPUT);
+                ? INPUT_SLOT
+                : SECONDARY_INPUT;
     }
 
-    public ItemStack getSecondaryInput() {
+    public int getSecondaryInput() {
         return invertedRecipe
-                ? getStackInSlot(SECONDARY_INPUT)
-                : getStackInSlot(INPUT_SLOT);
+                ? SECONDARY_INPUT
+                : INPUT_SLOT;
     }
 
+    Optional<RecipeHolder<AlloySmelterRecipeType>> saved_recipe = Optional.empty();
     boolean invertedRecipe = false;
 
     @Override
     public boolean init() {
 
-        if (getInput().isEmpty())
+        if (getStackInSlot(INPUT_SLOT).isEmpty() || getStackInSlot(SECONDARY_INPUT).isEmpty())
             return cancel();
 
         enableProgress();
 
         saved_recipe = getRecipes(level, zMachines.ALLOY_SMELTER,
-                new BiItemInput(getInput(), getSecondaryInput()));
+                new BiItemInput(getStackInSlot(getInput()), getStackInSlot(getSecondaryInput())));
 
         if (saved_recipe.isEmpty()) {
             invertedRecipe = !invertedRecipe;
@@ -93,7 +92,7 @@ public class AlloySmelterBE extends BaseMachineBE {
 
         var recipe = saved_recipe.get().value();
 
-        if (!checkSlot(getOutput(), recipe.getOutputItem().create()))
+        if (!checkSlot(getStackInSlot(OUTPUT_SLOT), recipe.getOutputItem().create()))
             return cancel();
 
         if (!calculateAndConsumeFE(recipe.getEnergy()))
@@ -104,23 +103,20 @@ public class AlloySmelterBE extends BaseMachineBE {
         setMaxProgress(calculateMaxProgress(recipe.getTime()));
 
         return true;
-
     }
 
     @Override
     public void result() {
 
-        AlloySmelterRecipeType recipe;
-
-        recipe = saved_recipe.get().value();
+        var recipe = saved_recipe.get().value();
 
         updateResource(ItemResource.of(recipe.getOutputItem()), OUTPUT_SLOT,
                 recipe.getOutputItem().count(), false);
 
-        updateResource(getItemStorage().getResource(INPUT_SLOT), INPUT_SLOT,
+        updateResource(getItemStorage().getResource(getInput()), getInput(),
                 recipe.getLeftItem().count(), true);
 
-        updateResource(getItemStorage().getResource(SECONDARY_INPUT), SECONDARY_INPUT,
+        updateResource(getItemStorage().getResource(getSecondaryInput()), getSecondaryInput(),
                 recipe.getRightItem().count(), true);
 
     }

@@ -62,15 +62,6 @@ public class AlloySmelterRecipeType extends BaseMachineRecipeType<BiItemInput> {
         return zMachines.ALLOY_SMELTER;
     }
 
-    // TODO verify if is necessary
-    // @Override
-    // public boolean matches(BiItemInput r, Level l) {
-    // return getLeftItem() != null && getRightItem() != null
-    // ? (getLeftItem().test(r.first()) && getRightItem().test(r.second()))
-    // || (getRightItem().test(r.first()) && getLeftItem().test(r.second()))
-    // : false;
-    // }
-
     @Override
     public List<SizedIngredient> getMachineItems() {
         return List.of(getLeftItem(), getRightItem());
@@ -99,6 +90,11 @@ public class AlloySmelterRecipeType extends BaseMachineRecipeType<BiItemInput> {
     @Override
     public List<FluidStackTemplate> getRecipeFluidsOutput() {
         return List.of();
+    }
+
+    @Override
+    public boolean restrictOrder() {
+        return true;
     }
 
     public static final RecipeSerializer<AlloySmelterRecipeType> serializer() {
