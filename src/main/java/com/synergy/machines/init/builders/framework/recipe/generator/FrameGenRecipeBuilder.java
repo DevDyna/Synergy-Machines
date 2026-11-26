@@ -64,7 +64,7 @@ public class FrameGenRecipeBuilder extends BaseMachineRecipeBuilder<FrameGenReci
 
     @Override
     public String defineID() {
-        return x.name(output) + (catalyst != null ? ("_from_" + x.name(catalyst)) : "");
+        return "/gen/"+ x.name(output);
     }
 
     @Override

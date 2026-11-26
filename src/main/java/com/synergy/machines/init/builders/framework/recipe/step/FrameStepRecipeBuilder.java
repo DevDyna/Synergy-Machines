@@ -84,7 +84,7 @@ public class FrameStepRecipeBuilder extends BaseMachineRecipeBuilder<FrameStepRe
 
     @Override
     public String defineID() {
-        return x.name(output) + "_from_" + x.name(input);
+        return "/step/"+x.name(output) + "_from_" + x.name(input);
     }
 
 }
