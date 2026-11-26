@@ -33,6 +33,11 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
         }
 
         @Override
+        public T getMenu() {
+                return super.getMenu();
+        }
+
+        @Override
         protected void init() {
 
                 super.init();
