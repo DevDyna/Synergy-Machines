@@ -1,32 +1,32 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_framework": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "machines:framework//step/cobblestone_from_stone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "stone": {
       "conditions": {
         "items": [
           {
-            "items": "machines:framework"
+            "items": "minecraft:stone"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
-    },
-    "has_the_recipe": {
-      "conditions": {
-        "recipe": "machines:framework/cobblestone"
-      },
-      "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "has_framework"
+      "stone"
     ]
   ],
   "rewards": {
     "recipes": [
-      "machines:framework/cobblestone"
+      "machines:framework//step/cobblestone_from_stone"
     ]
   }
 }

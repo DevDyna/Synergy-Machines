@@ -1,32 +1,32 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_the_recipe": {
-      "conditions": {
-        "recipe": "machines:framework/glass_from_sand"
-      },
-      "trigger": "minecraft:recipe_unlocked"
-    },
-    "sand": {
+    "has_framework": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:sand"
+            "items": "machines:framework"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "machines:framework//gen/stone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
       "has_the_recipe",
-      "sand"
+      "has_framework"
     ]
   ],
   "rewards": {
     "recipes": [
-      "machines:framework/glass_from_sand"
+      "machines:framework//gen/stone"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "cobbled_deepslate": {
+    "deepslate": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cobbled_deepslate"
+            "items": "minecraft:deepslate"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "machines:framework/deepslate_from_cobbled_deepslate"
+        "recipe": "machines:framework//step/cobbled_deepslate_from_deepslate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "cobbled_deepslate"
+      "deepslate"
     ]
   ],
   "rewards": {
     "recipes": [
-      "machines:framework/deepslate_from_cobbled_deepslate"
+      "machines:framework//step/cobbled_deepslate_from_deepslate"
     ]
   }
 }

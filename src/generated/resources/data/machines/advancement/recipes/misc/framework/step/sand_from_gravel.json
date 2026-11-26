@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "machines:framework/sand_from_gravel"
+        "recipe": "machines:framework//step/sand_from_gravel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "machines:framework/sand_from_gravel"
+      "machines:framework//step/sand_from_gravel"
     ]
   }
 }

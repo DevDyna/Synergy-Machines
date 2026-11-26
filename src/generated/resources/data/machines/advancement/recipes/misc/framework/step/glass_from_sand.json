@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "machines:framework/cobblestone_from_stone"
+        "recipe": "machines:framework//step/glass_from_sand"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "stone": {
+    "sand": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:stone"
+            "items": "minecraft:sand"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "stone"
+      "sand"
     ]
   ],
   "rewards": {
     "recipes": [
-      "machines:framework/cobblestone_from_stone"
+      "machines:framework//step/glass_from_sand"
     ]
   }
 }
