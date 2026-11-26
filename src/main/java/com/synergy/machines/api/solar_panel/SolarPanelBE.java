@@ -56,7 +56,7 @@ public abstract class SolarPanelBE extends BlockEntity implements EnergyProvider
 
     @Override //TODO maybe useless
     public ContainerData getContainerData() {
-        return new SimpleContainerData(getMaxEnergy());
+        return new SimpleContainerData(0);
     }
 
     @Override
