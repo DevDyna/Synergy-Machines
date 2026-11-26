@@ -175,20 +175,15 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
 
                 if (!DEBUG) {
                         this.extractTooltip(graphics, mouseX, mouseY);
-
-                        // renderEnergyTooltip(graphics, getEnergyStoragePos().getX(),
-                        // getEnergyStoragePos().getY(), 18, 72, mouseX, mouseY);
-
-                        // if (DEBUG)
-                        // renderToolTips(graphics, mouseX, mouseY);
-
                         renderToolTips(graphics, mouseX, mouseY, true);
                 }
 
-                // renderUpgradeTooltips(graphics, 172, 0, mouseX, mouseY);
+        }
 
-                // renderMachineInventoryTooltip(graphics, 0, 0, mouseX, mouseY);
-
+        // TODO API : invert default value and condition on renderToolTips to be !false
+        @Override
+        public boolean hideStatsWhenHoldUpgrade() {
+                return true;
         }
 
         @Override
