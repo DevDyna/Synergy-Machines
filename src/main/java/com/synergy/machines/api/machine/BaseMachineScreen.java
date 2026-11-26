@@ -223,13 +223,13 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
                                                 Pos.of(getLeftPos() + 179, getTopPos() + 7)
                                                                 .setSize(18, 18))
                                 .set(BaseMachineBE.SLOT_UPGRADE_2, menu.getSlot(BaseMachineBE.SLOT_UPGRADE_2).getItem(),
-                                                Pos.of(getLeftPos() + 179, getTopPos() + 25)
+                                                Pos.of(getLeftPos() + 179, getTopPos() + 7 + 18)
                                                                 .setSize(18, 18))
                                 .set(BaseMachineBE.SLOT_UPGRADE_3, menu.getSlot(BaseMachineBE.SLOT_UPGRADE_3).getItem(),
-                                                Pos.of(getLeftPos() + 179, getTopPos() + 43)
+                                                Pos.of(getLeftPos() + 179, getTopPos() + 7 + 18 + 18)
                                                                 .setSize(18, 18))
                                 .set(BaseMachineBE.SLOT_UPGRADE_4, menu.getSlot(BaseMachineBE.SLOT_UPGRADE_4).getItem(),
-                                                Pos.of(getLeftPos() + 179, getTopPos() + 61)
+                                                Pos.of(getLeftPos() + 179, getTopPos() + 7 + 18 + 18 + 18)
                                                                 .setSize(18, 18));
         }
 
