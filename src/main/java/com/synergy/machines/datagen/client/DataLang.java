@@ -1,10 +1,8 @@
 package com.synergy.machines.datagen.client;
 
-import static com.devdyna.cakesticklib.api.datagen.LangUtils.*;
 import static com.synergy.machines.Main.MODULE_ID;
 
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils;
 import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.synergy.machines.init.Material;
 import com.synergy.machines.init.types.*;
@@ -22,13 +20,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         protected void addTranslations() {
 
                 zFluids.zFluidTypes.getEntries()
-                                .forEach(f -> addFluid(f.get(), named(f, MODULE_ID).replace(" Type", "")));
-                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i, MODULE_ID)));
-                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, LangUtils.named(b, MODULE_ID)));
+                                .forEach(f -> addFluid(f.get(), named(f).replace(" Type", "")));
+                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
+                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, named(b)));
 
                 Material.getAllMachineTypes().forEach(m -> {
-                        addBlock(m.block(), named(m.block(), MODULE_ID));
-                        add(MODULE_ID + ".jei." + m.id(), named(m.item(), MODULE_ID) + " Recipes");
+                        addBlock(m.block(), named(m.block()));
+                        add(MODULE_ID + ".jei." + m.id(), named(m.item()) + " Recipes");
                 });
 
                 addBlock(zBlocks.SOLAR_PANEL, "Solar Panel");
@@ -36,27 +34,27 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 addBlock(zBlocks.MACHINE_FRAME, "Machine Frame");
 
-                LangUtils.advKey(this, MODULE_ID, zMachines.ALLOY_SMELTER.id(), "Mix stuff", "Craft an alloy smelter");
-                LangUtils.advKey(this, MODULE_ID, zMachines.CASTING_FACTORY.id(), "Cool it down!",
+                advKey(zMachines.ALLOY_SMELTER.id(), "Mix stuff", "Craft an alloy smelter");
+                advKey(zMachines.CASTING_FACTORY.id(), "Cool it down!",
                                 "Craft a casting factory");
-                LangUtils.advKey(this, MODULE_ID, zMachines.COMPRESSOR.id(), "Don't put your finger here!",
+                advKey(  zMachines.COMPRESSOR.id(), "Don't put your finger here!",
                                 "Craft a compressor");
-                LangUtils.advKey(this, MODULE_ID, zMachines.ELECTRIC_FURNACE.id(), "Not an Iron Furnace",
+                advKey( zMachines.ELECTRIC_FURNACE.id(), "Not an Iron Furnace",
                                 "Craft an electric furnace");
-                LangUtils.advKey(this, MODULE_ID, zMachines.EXTRACTOR.id(), "Extract the essential",
+                advKey( zMachines.EXTRACTOR.id(), "Extract the essential",
                                 "Craft an extractor");
-                LangUtils.advKey(this, MODULE_ID, zMachines.MACERATOR.id(), "Crush into dusts",
+                advKey( zMachines.MACERATOR.id(), "Crush into dusts",
                                 "Craft a macerator to process items into dusts");
-                LangUtils.advKey(this, MODULE_ID, zMachines.ELECTRIC_MELTER.id(), "High temperatures",
+                advKey( zMachines.ELECTRIC_MELTER.id(), "High temperatures",
                                 "Craft an electric melter");
-                LangUtils.advKey(this, MODULE_ID, zMachines.ROCK_CRUSHER.id(), "Rock 'n' Roll", "Craft a rock crusher");
+                advKey( zMachines.ROCK_CRUSHER.id(), "Rock 'n' Roll", "Craft a rock crusher");
 
-                LangUtils.advKey(this, MODULE_ID, "solar_panel", "Eco Green Energy for you", "Craft a solar panel");
-                LangUtils.advKey(this, MODULE_ID, "lunar_panel", "Light up on night", "Craft a lunar panel");
+                advKey( "solar_panel", "Eco Green Energy for you", "Craft a solar panel");
+                advKey( "lunar_panel", "Light up on night", "Craft a lunar panel");
 
-                LangUtils.advKey(this, MODULE_ID, "machine_frame", "The core of everything", "Obtain a machine frame");
+                advKey( "machine_frame", "The core of everything", "Obtain a machine frame");
 
-                LangUtils.advKey(this, MODULE_ID, "wrought_iron_ingot", "One shade of gray",
+                advKey( "wrought_iron_ingot", "One shade of gray",
                                 "Combine some carbon dust with an iron ingot");
 
                 add(MODULE_ID + ".advancement.root." + MODULE_ID, "Industrial Machines");

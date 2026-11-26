@@ -76,7 +76,7 @@ public class CompressorRecipeBuilder extends BaseMachineRecipeBuilder<Compressor
 
     @Override
     public String defineID() {
-        return x.name(output) + "_from_" + name(input);
+        return x.name(output) + "_from_" + x.name(input);
     }
 
 }

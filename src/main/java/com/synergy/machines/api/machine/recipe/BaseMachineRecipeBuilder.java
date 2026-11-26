@@ -12,12 +12,7 @@ import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-
 import com.devdyna.cakesticklib.api.recipe.recipeBuilder.*;
 
 public abstract class BaseMachineRecipeBuilder<T extends BaseMachineRecipeBuilder<T>> extends BaseRecipeBuilder {
@@ -149,29 +144,8 @@ public abstract class BaseMachineRecipeBuilder<T extends BaseMachineRecipeBuilde
 
     public abstract T getBuilder();
 
-    // TODO API : move to api
-    protected String name(Ingredient i) {
-        var v = i.getValues();
+   
 
-        if (v.isImmediatelyResolvable())
-            return x.name(v.stream().findFirst().get().value());
 
-        if (v.unwrapKey().isPresent())
-            return v.unwrapKey().get().location().getPath();
-
-        return null;
-    }
-
-    protected String name(SizedIngredient i) {
-        return name(i.ingredient());
-    }
-
-    protected String name(FluidIngredient i) {
-        return x.name(i.fluids().stream().findFirst().get().value());
-    }
-
-    protected String name(SizedFluidIngredient i) {
-        return name(i.ingredient());
-    }
 
 }

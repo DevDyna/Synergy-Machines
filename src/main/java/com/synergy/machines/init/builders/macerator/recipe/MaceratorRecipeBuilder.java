@@ -79,7 +79,7 @@ public class MaceratorRecipeBuilder extends BaseMachineRecipeBuilder<MaceratorRe
 
     @Override
     public String defineID() {
-        return x.name(output != null ? output : secondary.item()) + "_from_" + name(input);
+        return x.name(output != null ? output : secondary.item()) + "_from_" + x.name(input);
     }
 
 }

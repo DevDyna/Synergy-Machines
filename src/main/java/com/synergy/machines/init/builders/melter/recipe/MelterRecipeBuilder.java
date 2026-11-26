@@ -65,7 +65,7 @@ public class MelterRecipeBuilder extends BaseMachineRecipeBuilder<MelterRecipeBu
 
     @Override
     public String defineID() {
-        return x.name(fluid) + "_from_" + name(input);
+        return x.name(fluid) + "_from_" + x.name(input);
     }
 
 }

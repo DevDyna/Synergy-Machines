@@ -109,7 +109,7 @@ public class AlloySmelterRecipeBuilder extends BaseMachineRecipeBuilder<AlloySme
 
     @Override
     public String defineID() {
-        return x.name(output) + "_from_" + name(right) + name(left);
+        return x.name(output) + "_from_" + x.name(right) + x.name(left);
     }
 
 }

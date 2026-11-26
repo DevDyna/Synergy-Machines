@@ -78,7 +78,7 @@ public class CasterRecipeBuilder extends BaseMachineRecipeBuilder<CasterRecipeBu
 
     @Override
     public String defineID() {
-        return x.name(output) + "_from_" + name(fluid);
+        return x.name(output) + "_from_" + x.name(fluid);
     }
 
 }

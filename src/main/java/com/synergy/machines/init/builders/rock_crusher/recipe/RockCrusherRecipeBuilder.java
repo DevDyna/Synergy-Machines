@@ -93,7 +93,7 @@ public class RockCrusherRecipeBuilder extends BaseMachineRecipeBuilder<RockCrush
 
     @Override
     public String defineID() {
-        return name(input);
+        return x.name(input);
     }
 
 }
