@@ -11,12 +11,8 @@ import com.synergy.machines.init.types.zMachines;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public class FrameworkMenu extends BaseMachineMenu {
 
@@ -75,34 +71,8 @@ public class FrameworkMenu extends BaseMachineMenu {
                 .setAll(ResourceType.OUTPUT, 6, 7, 8, 9, 10);
     }
 
-    // TODO API : move to api
-    // slot with itemcount limit
-    protected void addMachineSlot(ItemStacksResourceHandler h, int index, int limit, int x, int y) {
-        addMachineSlot(_ -> true, h, index, limit, x, y);
-    }
+  
 
-    protected void addMachineInputSlot(ItemStacksResourceHandler h, int id, int limit, int x, int y) {
-        addSlot(new ResourceHandlerSlot(h, h::set, id, x, y) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return true;
-            }
-
-            @Override
-            public boolean mayPickup(Player playerIn) {
-                return true;
-            }
-
-            @Override
-            public int getMaxStackSize() {
-                return limit;
-            }
-
-            @Override
-            public int getMaxStackSize(ItemStack i) {
-                return limit;
-            }
-        });
-    }
+    
 
 }
