@@ -23,12 +23,19 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
 
                 renderInputSlot(graphics, 43, 8, mouseX, mouseY);
 
-                // renderExtraSlot(graphics, 20 + 43, 8, mouseX, mouseY);
+                renderExtraSlot(graphics, 43 + 20, 8, mouseX, mouseY);//TODO maybe i want to change pos of this slot
 
+                // TODO IMP : i don't like at ALL!
                 renderStaticTexture(graphics,
-                                x.rl(MODULE_ID, "textures/gui/container/widgets/tiny_arrow.png"),
-                                4 + 43, 31 - 4 - 2,
+                                x.rl(MODULE_ID, "textures/gui/container/widgets/small_arrow_down.png"),
+                                4 + 43, 31 - 4 - 2+1,
                                 7, 7);
+
+                if (!menu.getSlot(FrameworkBE.MACHINE_1).hasItem())
+                        renderStaticTexture(graphics,
+                                        x.rl(MODULE_ID, "textures/gui/container/widgets/red_cross.png"),
+                                        4 + 43, 31 - 4 - 2+1,
+                                        7, 7);
 
                 for (var i = 0; i < FrameworkBE.MACHINE_SLOTS.size(); i++) {
                         renderExtraSlot(graphics,
@@ -47,13 +54,13 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
 
                         renderStaticTexture(graphics,
                                         x.rl(MODULE_ID, "textures/gui/container/widgets/small_arrow.png"),
-                                        20 - 2 + 43 + i * 27, 60 - 21,
+                                        20 - 2 + 43 + i * 27, 60 - 21 + 12,
                                         7, 7);
 
                         if (!menu.getSlot(FrameworkBE.MACHINE_SLOTS.get(i) + 40 - 3).hasItem())
                                 renderStaticTexture(graphics,
                                                 x.rl(MODULE_ID, "textures/gui/container/widgets/red_cross.png"),
-                                                20 - 2 + 43 + i * 27, 60 - 21,
+                                                20 - 2 + 43 + i * 27, 60 - 21 + 12,
                                                 7, 7);
 
                 }

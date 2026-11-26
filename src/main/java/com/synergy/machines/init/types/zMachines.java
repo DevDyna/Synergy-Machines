@@ -12,7 +12,7 @@ import com.synergy.machines.init.builders.extractor.recipe.*;
 import com.synergy.machines.init.builders.framework.FrameworkBE;
 import com.synergy.machines.init.builders.framework.FrameworkBlock;
 import com.synergy.machines.init.builders.framework.FrameworkMenu;
-import com.synergy.machines.init.builders.framework.recipe.FrameworkRecipeType;
+import com.synergy.machines.init.builders.framework.recipe.step.FrameStepRecipeType;
 import com.synergy.machines.init.builders.furnace.*;
 import com.synergy.machines.init.builders.furnace.recipe.*;
 import com.synergy.machines.init.builders.macerator.*;
@@ -84,11 +84,11 @@ public class zMachines {
             RockCrusherMenu::new,
             () -> RockCrusherRecipeType.serializer());
 
-    public static final MachineType<FrameworkBlock, FrameworkBE, FrameworkMenu, FrameworkRecipeType> FRAMEWORK = new MachineType<>(
+    public static final MachineType<FrameworkBlock, FrameworkBE, FrameworkMenu, FrameStepRecipeType> FRAMEWORK = new MachineType<>(
             "framework",
             FrameworkBlock::new,
             FrameworkBE::new,
             FrameworkMenu::new,
-            () -> FrameworkRecipeType.serializer());
+            () -> FrameStepRecipeType.serializer());
 
 }

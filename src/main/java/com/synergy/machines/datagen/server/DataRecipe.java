@@ -12,7 +12,8 @@ import com.synergy.machines.init.builders.alloy_smelter.recipe.AlloySmelterRecip
 import com.synergy.machines.init.builders.caster.recipe.CasterRecipeBuilder;
 import com.synergy.machines.init.builders.compressor.recipe.CompressorRecipeBuilder;
 import com.synergy.machines.init.builders.extractor.recipe.ExtractorRecipeBuilder;
-import com.synergy.machines.init.builders.framework.recipe.FrameworkRecipeBuilder;
+import com.synergy.machines.init.builders.framework.recipe.generator.FrameGenRecipeBuilder;
+import com.synergy.machines.init.builders.framework.recipe.step.FrameStepRecipeBuilder;
 import com.synergy.machines.init.builders.furnace.recipe.ElectricFurnaceRecipeBuilder;
 import com.synergy.machines.init.builders.macerator.recipe.MaceratorRecipeBuilder;
 import com.synergy.machines.init.builders.melter.recipe.MelterRecipeBuilder;
@@ -40,6 +41,19 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
 
         @Override
         protected void buildRecipes() {
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .output(Items.COBBLESTONE)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(Items.MAGMA_BLOCK)
+                                .output(Items.STONE)
+                                .unlockedBy()
+                                .save(output);
 
                 MaceratorRecipeBuilder.of(registries)
                                 .input(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS)
@@ -464,6 +478,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 null);
 
                 factoryRecipe(output, zMachines.MACERATOR, Items.COBBLESTONE, Items.GRAVEL, false);
+                factoryRecipe(output, zMachines.MACERATOR, Items.STONE, Items.COBBLESTONE, false);
                 factoryRecipe(output, zMachines.MACERATOR, Items.GRAVEL, Items.SAND, false);
                 factoryRecipe(output, zMachines.ELECTRIC_FURNACE, Items.SAND, Items.GLASS, true);
                 factoryRecipe(output, zMachines.ELECTRIC_FURNACE, Items.COBBLESTONE, Items.STONE, true);
@@ -525,7 +540,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                                 .save(c);
                 }
 
-                FrameworkRecipeBuilder.of(registries)
+                FrameStepRecipeBuilder.of(registries)
                                 .input(input)
                                 .machine(machine)
                                 .output(output)
@@ -551,7 +566,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                                 .save(c);
                 }
 
-                FrameworkRecipeBuilder.of(registries)
+                FrameStepRecipeBuilder.of(registries)
                                 .input(input)
                                 .machine(machine)
                                 .output(output)
@@ -573,7 +588,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                 MaceratorRecipeBuilder.of(registries)
                                 .input(ingot)
                                 .output(dust.asItem())
-                                .includeFramework()
                                 .unlockedBy(ingot)
                                 .save(output, "_from_ingot");
 

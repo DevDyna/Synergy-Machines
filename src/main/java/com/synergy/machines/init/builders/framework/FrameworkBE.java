@@ -9,11 +9,12 @@ import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
-import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.machines.api.machine.BaseMachineBE;
 import com.synergy.machines.api.machine.BaseMachineMenu;
+import com.synergy.machines.api.machine.recipe.recipe_input.dualwithItem;
 import com.synergy.machines.init.types.zMachines;
+import com.synergy.machines.init.types.zRecipeTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,7 +23,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -33,18 +33,19 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Fluid {
 
     public static final int INPUT_SLOT = 4;
+    public static final int CATALYST_SLOT = 5;
 
-    public static final int MACHINE_1 = 5;
-    public static final int MACHINE_2 = 6;
-    public static final int MACHINE_3 = 7;
-    public static final int MACHINE_4 = 8;
-    public static final int MACHINE_5 = 9;
+    public static final int MACHINE_1 = 6;
+    public static final int MACHINE_2 = 7;
+    public static final int MACHINE_3 = 8;
+    public static final int MACHINE_4 = 9;
+    public static final int MACHINE_5 = 10;
 
-    public static final int OUTPUT_1 = 10;
-    public static final int OUTPUT_2 = 11;
-    public static final int OUTPUT_3 = 12;
-    public static final int OUTPUT_4 = 13;
-    public static final int OUTPUT_5 = 14;
+    public static final int OUTPUT_1 = 11;
+    public static final int OUTPUT_2 = 12;
+    public static final int OUTPUT_3 = 13;
+    public static final int OUTPUT_4 = 14;
+    public static final int OUTPUT_5 = 15;
 
     public static final List<Integer> MACHINE_SLOTS = List.of(
             MACHINE_1, MACHINE_2, MACHINE_3,
@@ -60,7 +61,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     @Override
     public int getMachineSlots() {
-        return 15;
+        return 16;
     }
 
     public FrameworkBE(BlockPos pos, BlockState blockState) {
@@ -106,8 +107,8 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
                     case 9 -> fluid.getTankCapacity();
                     case 10 -> FluidUtils.getFluidToID(fluid.getAsStack(1));
 
-                    case FrameworkMenu.MAX_GEN_PROGRESS_INDEX -> getGenTicker() == null ? 0 : getGenTicker().max();
-                    case FrameworkMenu.GEN_PROGRESS_INDEX -> getGenTicker() == null ? 0 : getGenTicker().value();
+                    case FrameworkMenu.MAX_GEN_PROGRESS_INDEX -> getGen() == null ? 0 : getGen().max();
+                    case FrameworkMenu.GEN_PROGRESS_INDEX -> getGen() == null ? 0 : getGen().value();
 
                     default -> 0;
                 };
@@ -124,6 +125,10 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         return getStackInSlot(INPUT_SLOT);
     }
 
+    public ItemStack getCatalyst() {
+        return getStackInSlot(CATALYST_SLOT);
+    }
+
     @Override
     public List<Integer> getInputSlotIndex() {
         return List.of(INPUT_SLOT);
@@ -136,42 +141,84 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     // TODO config
     public static final int BASE_FE_COST = 100;
-    public static final int BASE_TICK_DELAY = 80;
+    public static final int BASE_TICK_DELAY = 40;
 
-    private List<ItemStackTemplate> items;
+    private List<CachedRecipe> result = new ArrayList<>(Collections.nCopies(5, null));
 
-    private Ticker genTicker = null;
+    private record CachedRecipe(int source, int consume, ItemStackTemplate result) {
 
-    public Ticker getGenTicker() {
-        return genTicker;
+    }
+
+    private Ticker generator = null;
+
+    public Ticker getGen() {
+        return generator;
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
-        output.putInt("gen_progress", genTicker == null ? 0 : genTicker.value());
+        output.putInt("gen_progress", generator == null ? 0 : generator.value());
         super.saveAdditional(output);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
-        if (genTicker != null)
-            input.getInt("gen_progress").ifPresent(genTicker::setValue);
+        if (generator != null)
+            input.getInt("gen_progress").ifPresent(generator::setValue);
         super.loadAdditional(input);
     }
 
-    // TODO rework
+    private int processGen() {
+
+        if (getFluidStorage() == null)
+            return 0;
+
+        for (var t = 0; t < getFluidStorage().size(); t++)
+            if (getFluidStorage().getResource(t).isEmpty())
+                return 0;
+
+        if (getItemStorage() == null)
+            return 0;
+
+        var stream = getRecipeStream(level, zRecipeTypes.FRAMEWORK_GENERATOR,
+                dualwithItem.of(getAsStack(0), getAsStack(1), getCatalyst()));
+
+        if (stream == null)
+            return 0;
+
+        // prioritize recipes with catalysts != null
+        var r = stream
+                .sorted((a, b) -> Boolean.compare(
+                        b.value().getCatalyst() != null && !b.value().getCatalyst().ingredient().isEmpty(),
+                        a.value().getCatalyst() != null && !a.value().getCatalyst().ingredient().isEmpty()))
+                .findFirst();
+
+        var recipe = r.get().value();
+
+        if (!checkSlot(getInput(), recipe.getOutput().create()))
+            return 0;
+
+        if (generator == null)
+            generator = Ticker.of(calculateMaxProgress(recipe.getTime()));
+
+        if (generator.commit()) {
+            updateResource(ItemResource.of(recipe.getOutput()), INPUT_SLOT, recipe.getOutput().count(), false);
+            generator = null;
+        }
+
+        return recipe.getEnergy();
+
+    }
+
     @Override
     public boolean init() {
 
-        if (checkSlot(getInput(), x.item(Items.COBBLESTONE))) {
-            if (genTicker == null)
-                genTicker = Ticker.of(calculateMaxProgress(40));// TODO recipe
+        var gen = processGen(); // TODO rework to make it less wanky
 
-            if (genTicker.commit()) {
-                updateResource(ItemResource.of(Items.COBBLESTONE), INPUT_SLOT, 1, false);
-                genTicker = null;
-            }
-        }
+        if (gen == 0)
+            generator = null;
+
+        var fe = gen + BASE_FE_COST;
 
         if (getInput().isEmpty())
             return cancel();
@@ -180,14 +227,14 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             return cancel();
 
         int i = 0;
-        var fe = BASE_FE_COST;
         var tick = BASE_TICK_DELAY;
 
-        items = new ArrayList<>(Collections.nCopies(5, null));
+        result = new ArrayList<>(Collections.nCopies(5, null));
 
-        while (i < MACHINE_SLOTS.size() && !getStackInSlot(i + 4).isEmpty()) {
+        while (i < MACHINE_SLOTS.size() && !getStackInSlot(MACHINE_SLOTS.get(i)).isEmpty()) {
 
-            var input = i == 0 ? getInput() : getStackInSlot(OUTPUT_SLOTS.get(i - 1));
+            var index = (i == 0 ? INPUT_SLOT : OUTPUT_SLOTS.get(i - 1));
+            var input = getStackInSlot(index);
             var machine = getStackInSlot(MACHINE_SLOTS.get(i));
             var output = getStackInSlot(OUTPUT_SLOTS.get(i));
 
@@ -202,7 +249,9 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             if (!checkSlot(output, recipe.getOutput().create()))
                 break;
 
-            items.set(i, recipe.getOutput());
+            result.set(i, new CachedRecipe(index,
+                    recipe.getInput().count(), recipe.getOutput()));
+
             fe += recipe.getEnergy();
             tick += recipe.getTime();
             i++;
@@ -225,27 +274,32 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     @Override
     public boolean cancel() {
-        items = new ArrayList<>(Collections.nCopies(5, null));
+        result = new ArrayList<>(Collections.nCopies(5, null));
         return super.cancel();
     }
 
     @Override
-    public void onContentsChanged(int index, ItemStack previousContents) {
+    public void onContentsChanged(int i, ItemStack c) {
         cancel();
-        super.onContentsChanged(index, previousContents);
+        super.onContentsChanged(i, c);
     }
 
     @Override
     public void result() {
 
-        if (!items.isEmpty() && items.size() > 0)
-            for (int i = 0; i < items.size(); i++)
-                if (items.get(i) != null)
-                    updateResource(ItemResource.of(items.get(i)), OUTPUT_SLOTS.get(i),
-                            items.get(i).count(), false);
+        if (result != null && !result.isEmpty()) {
 
-        updateResource(getItemStorage().getResource(INPUT_SLOT), INPUT_SLOT,
-                1, true);
+            for (var i = 0; i < result.size(); i++) {
+                if (result.get(i) == null)
+                    continue;
+
+                var cache = result.get(i);
+
+                updateResource(ItemResource.of(cache.result()), OUTPUT_SLOTS.get(i), cache.result().count(), false);
+                updateResource(getItemStorage().getResource(cache.source()), cache.source(), cache.consume(), true);
+            }
+
+        }
 
     }
 

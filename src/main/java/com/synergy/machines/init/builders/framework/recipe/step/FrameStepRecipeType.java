@@ -1,4 +1,4 @@
-package com.synergy.machines.init.builders.framework.recipe;
+package com.synergy.machines.init.builders.framework.recipe.step;
 
 import java.util.List;
 
@@ -23,13 +23,13 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public class FrameworkRecipeType extends BaseMachineRecipeType<ItemInput.dual> {
+public class FrameStepRecipeType extends BaseMachineRecipeType<ItemInput.dual> {
 
     private SizedIngredient input;
     private SizedIngredient catalyst;
     private ItemStackTemplate output;
 
-    public FrameworkRecipeType(int ticks, int energy, SizedIngredient input, SizedIngredient catalyst,
+    public FrameStepRecipeType(int ticks, int energy, SizedIngredient input, SizedIngredient catalyst,
             ItemStackTemplate output) {
         this.input = input;
         this.ticks = ticks;
@@ -38,9 +38,9 @@ public class FrameworkRecipeType extends BaseMachineRecipeType<ItemInput.dual> {
         this.output = output;
     }
 
-    public static FrameworkRecipeType of(int ticks, int energy, SizedIngredient input, SizedIngredient catalyst,
+    public static FrameStepRecipeType of(int ticks, int energy, SizedIngredient input, SizedIngredient catalyst,
             ItemStackTemplate output) {
-        return new FrameworkRecipeType(ticks, energy, input, catalyst, output);
+        return new FrameStepRecipeType(ticks, energy, input, catalyst, output);
     }
 
     @Override
@@ -90,26 +90,25 @@ public class FrameworkRecipeType extends BaseMachineRecipeType<ItemInput.dual> {
         return List.of();
     }
 
-    public static final RecipeSerializer<FrameworkRecipeType> serializer() {
+    public static final RecipeSerializer<FrameStepRecipeType> serializer() {
         return new RecipeSerializer<>(CODEC, STREAM_CODEC);
     }
 
-    public static final MapCodec<FrameworkRecipeType> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("ticks").forGetter(FrameworkRecipeType::getTime),
-            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("energy").forGetter(FrameworkRecipeType::getEnergy),
+    public static final MapCodec<FrameStepRecipeType> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
+            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("ticks").forGetter(FrameStepRecipeType::getTime),
+            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("energy").forGetter(FrameStepRecipeType::getEnergy),
+            SizedIngredient.NESTED_CODEC.fieldOf("input").forGetter(FrameStepRecipeType::getInput),
+            SizedIngredient.NESTED_CODEC.fieldOf("machine").forGetter(FrameStepRecipeType::getCatalyst),
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(FrameStepRecipeType::getOutput))
+            .apply(inst, FrameStepRecipeType::new));
 
-            SizedIngredient.NESTED_CODEC.fieldOf("input").forGetter(FrameworkRecipeType::getInput),
-            SizedIngredient.NESTED_CODEC.fieldOf("machine").forGetter(FrameworkRecipeType::getCatalyst),
-            ItemStackTemplate.CODEC.fieldOf("result").forGetter(FrameworkRecipeType::getOutput))
-            .apply(inst, FrameworkRecipeType::new));
-
-    public static final StreamCodec<RegistryFriendlyByteBuf, FrameworkRecipeType> STREAM_CODEC = StreamCodec
+    public static final StreamCodec<RegistryFriendlyByteBuf, FrameStepRecipeType> STREAM_CODEC = StreamCodec
             .composite(
-                    ByteBufCodecs.INT, FrameworkRecipeType::getTime,
-                    ByteBufCodecs.INT, FrameworkRecipeType::getEnergy,
-                    SizedIngredient.STREAM_CODEC, FrameworkRecipeType::getInput,
-                    SizedIngredient.STREAM_CODEC, FrameworkRecipeType::getCatalyst,
-                    ItemStackTemplate.STREAM_CODEC, FrameworkRecipeType::getOutput,
-                    FrameworkRecipeType::new);
+                    ByteBufCodecs.INT, FrameStepRecipeType::getTime,
+                    ByteBufCodecs.INT, FrameStepRecipeType::getEnergy,
+                    SizedIngredient.STREAM_CODEC, FrameStepRecipeType::getInput,
+                    SizedIngredient.STREAM_CODEC, FrameStepRecipeType::getCatalyst,
+                    ItemStackTemplate.STREAM_CODEC, FrameStepRecipeType::getOutput,
+                    FrameStepRecipeType::new);
 
 }

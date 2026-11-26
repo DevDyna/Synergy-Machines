@@ -1,4 +1,4 @@
-package com.synergy.machines.init.builders.framework.recipe;
+package com.synergy.machines.init.builders.framework.recipe.step;
 
 import java.util.*;
 
@@ -18,28 +18,28 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import com.devdyna.cakesticklib.api.recipe.recipeBuilder.*;
 import com.devdyna.cakesticklib.api.utils.x;
 
-public class FrameworkRecipeBuilder extends BaseMachineRecipeBuilder<FrameworkRecipeBuilder>
-        implements ItemAttach.Input.ItemCounted<FrameworkRecipeBuilder>,
-        ItemAttach.Output.SimpleOutputItem<FrameworkRecipeBuilder> {
+public class FrameStepRecipeBuilder extends BaseMachineRecipeBuilder<FrameStepRecipeBuilder>
+        implements ItemAttach.Input.ItemCounted<FrameStepRecipeBuilder>,
+        ItemAttach.Output.SimpleOutputItem<FrameStepRecipeBuilder> {
 
     private SizedIngredient machine;
     private SizedIngredient input;
     private ItemStackTemplate output;
 
-    private FrameworkRecipeBuilder(HolderLookup.Provider p) {
+    private FrameStepRecipeBuilder(HolderLookup.Provider p) {
         super(p);
         this.criteria = new LinkedHashMap<String, Criterion<?>>();
         this.energy = 10;
         this.ticks = 20;
     }
 
-    public static FrameworkRecipeBuilder of(HolderLookup.Provider p) {
-        return new FrameworkRecipeBuilder(p);
+    public static FrameStepRecipeBuilder of(HolderLookup.Provider p) {
+        return new FrameStepRecipeBuilder(p);
     }
 
     @Override
     public Recipe<?> createRecipe() {
-        return new FrameworkRecipeType(ticks, energy, input, machine, output);
+        return new FrameStepRecipeType(ticks, energy, input, machine, output);
     }
 
     @Override
@@ -47,45 +47,44 @@ public class FrameworkRecipeBuilder extends BaseMachineRecipeBuilder<FrameworkRe
         return zMachines.FRAMEWORK;
     }
 
-    public FrameworkRecipeBuilder machine(
+    public FrameStepRecipeBuilder machine(
             MachineType<? extends BaseMachineBlock, ? extends BaseMachineBE, ? extends BaseMachineMenu, ? extends BaseMachineRecipeType<? extends RecipeInput>> machine) {
         return machine(machine.item().get(), 1);
     }
 
-    public FrameworkRecipeBuilder machine(SizedIngredient machine) {
+    public FrameStepRecipeBuilder machine(SizedIngredient machine) {
         this.machine = machine;
         return getBuilder();
     }
 
-    public FrameworkRecipeBuilder machine(ItemLike machine) {
+    public FrameStepRecipeBuilder machine(ItemLike machine) {
         return machine(x.itemSized(machine));
     }
 
-    public FrameworkRecipeBuilder machine(ItemLike machine, int count) {
+    public FrameStepRecipeBuilder machine(ItemLike machine, int count) {
         return machine(x.itemSized(machine, count));
     }
 
     @Override
-    public FrameworkRecipeBuilder getBuilder() {
+    public FrameStepRecipeBuilder getBuilder() {
         return this;
     }
 
     @Override
-    public FrameworkRecipeBuilder output(ItemStackTemplate output) {
+    public FrameStepRecipeBuilder output(ItemStackTemplate output) {
         this.output = output;
         return getBuilder();
-
     }
 
     @Override
-    public FrameworkRecipeBuilder input(SizedIngredient input) {
+    public FrameStepRecipeBuilder input(SizedIngredient input) {
         this.input = input;
         return getBuilder();
     }
 
     @Override
     public String defineID() {
-        return x.name(output) + "_from_" + name(input);
+        return x.name(output) + "_from_" + x.name(input);
     }
 
 }

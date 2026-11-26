@@ -5,7 +5,7 @@ import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.compat.jei.categories.api.BaseMachineRecipeCategory;
-import com.synergy.machines.init.builders.framework.recipe.FrameworkRecipeType;
+import com.synergy.machines.init.builders.framework.recipe.step.FrameStepRecipeType;
 import com.synergy.machines.init.types.zMachines;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 //TODO IMP : rework to make it a tree-style?
-public class FrameworkCategory extends BaseMachineRecipeCategory<FrameworkRecipeType> {
+public class FrameworkCategory extends BaseMachineRecipeCategory<FrameStepRecipeType> {
 
     public FrameworkCategory(IGuiHelper h) {
         super(h);
@@ -34,16 +34,16 @@ public class FrameworkCategory extends BaseMachineRecipeCategory<FrameworkRecipe
                         IDrawableAnimated.StartDirection.LEFT, false);
     }
 
-    public static final IRecipeType<RecipeHolder<FrameworkRecipeType>> TYPE = IRecipeType
+    public static final IRecipeType<RecipeHolder<FrameStepRecipeType>> TYPE = IRecipeType
             .create(zMachines.FRAMEWORK.recipe().getType());
 
     @Override
-    public IRecipeType<RecipeHolder<FrameworkRecipeType>> getRecipeType() {
+    public IRecipeType<RecipeHolder<FrameStepRecipeType>> getRecipeType() {
         return TYPE;
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, FrameworkRecipeType recipe, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, FrameStepRecipeType recipe, IFocusGroup focuses) {
 
         builder.addInputSlot(2, 21).addItemStacks(x.getItemStacksFromIngredient(recipe.getInput()));
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION,35, 2).addItemStacks(x.getItemStacksFromIngredient(recipe.getCatalyst()));
@@ -52,7 +52,7 @@ public class FrameworkCategory extends BaseMachineRecipeCategory<FrameworkRecipe
     }
 
     @Override
-    public void draw(FrameworkRecipeType recipe, IRecipeSlotsView recipeSlotsView,
+    public void draw(FrameStepRecipeType recipe, IRecipeSlotsView recipeSlotsView,
             GuiGraphicsExtractor guiGraphics,
             double mouseX,
             double mouseY) {
