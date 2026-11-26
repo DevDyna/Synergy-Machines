@@ -193,11 +193,21 @@ public abstract class BaseRecipeBE extends BaseEnergyBE implements TickerDelay, 
 
     }
 
-    public static <RECIPE extends BaseMachineRecipeType<INPUT>, INPUT extends RecipeInput> Optional<RecipeHolder<RECIPE>> getRecipes(
-            Level level, MachineType<?, ?, ?, RECIPE> machine, INPUT input) {
-        return (level == null || level.getServer() == null)
+    public static <RECIPE extends Recipe<INPUT>, INPUT extends RecipeInput> Optional<RecipeHolder<RECIPE>> getRecipes(
+            Level l, RecipeType<RECIPE> r, INPUT i) {
+        return (l == null || l.getServer() == null)
                 ? Optional.empty()
-                : level.getServer().getRecipeManager().getRecipeFor(machine.recipe().getType(), input, level);
+                : l.getServer().getRecipeManager().getRecipeFor(r, i, l);
+    }
+
+    public static <RECIPE extends Recipe<INPUT>, INPUT extends RecipeInput> Optional<RecipeHolder<RECIPE>> getRecipes(
+            Level l, RecipeRegister<RECIPE> r, INPUT i) {
+        return getRecipes(l, r.getType(), i);
+    }
+
+    public static <RECIPE extends BaseMachineRecipeType<INPUT>, INPUT extends RecipeInput> Optional<RecipeHolder<RECIPE>> getRecipes(
+            Level l, MachineType<?, ?, ?, RECIPE> m, INPUT i) {
+        return getRecipes(l, m.recipe().getType(), i);
     }
 
     public static <RECIPE extends BaseMachineRecipeType<INPUT>, INPUT extends RecipeInput> RECIPE getUnsafeRecipes(
