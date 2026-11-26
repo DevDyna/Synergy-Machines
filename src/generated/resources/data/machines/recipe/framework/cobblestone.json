@@ -1,0 +1,16 @@
+{
+  "type": "machines:framework_generator",
+  "energy": 10,
+  "left": {
+    "amount": 1000,
+    "ingredient": "#c:water"
+  },
+  "result": {
+    "id": "minecraft:cobblestone"
+  },
+  "right": {
+    "amount": 1000,
+    "ingredient": "#c:lava"
+  },
+  "ticks": 20
+}
