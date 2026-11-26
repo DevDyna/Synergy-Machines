@@ -34,81 +34,82 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class ElectricFurnaceCategory extends BaseMachineRecipeCategory<ElectricFurnaceRecipeType> {
 
-    public ElectricFurnaceCategory(IGuiHelper h) {
-        super(h);
-        this.arrow = helper
-                .drawableBuilder(x.rl("minecraft", "textures/gui/sprites/container/furnace/burn_progress.png"),
-                        0, 0, 24, 16)
-                .setTextureSize(24, 16).buildAnimated(60,
-                        IDrawableAnimated.StartDirection.LEFT, false);
-    }
+        public ElectricFurnaceCategory(IGuiHelper h) {
+                super(h);
+                this.arrow = helper
+                                .drawableBuilder(x.rl("minecraft",
+                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
+                                                0, 0, 24, 16)
+                                .setTextureSize(24, 16).buildAnimated(60,
+                                                IDrawableAnimated.StartDirection.LEFT, false);
+        }
 
-    public static final IRecipeType<RecipeHolder<ElectricFurnaceRecipeType>> TYPE = IRecipeType
-            .create(zMachines.ELECTRIC_FURNACE.recipe().getType());
+        public static final IRecipeType<RecipeHolder<ElectricFurnaceRecipeType>> TYPE = IRecipeType
+                        .create(zMachines.ELECTRIC_FURNACE.recipe().getType());
 
-    @Override
-    public IRecipeType<RecipeHolder<ElectricFurnaceRecipeType>> getRecipeType() {
-        return TYPE;
-    }
+        @Override
+        public IRecipeType<RecipeHolder<ElectricFurnaceRecipeType>> getRecipeType() {
+                return TYPE;
+        }
 
-    @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, ElectricFurnaceRecipeType recipe, IFocusGroup focuses) {
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder builder, ElectricFurnaceRecipeType recipe, IFocusGroup focuses) {
 
-        builder.addInputSlot(2, 5).addItemStacks(x.getItemStacksFromIngredient(recipe.getInput()));
-        builder.addOutputSlot(74, 6).add(recipe.getOutput());
+                builder.addInputSlot(2, 5).addItemStacks(x.getItemStacksFromIngredient(recipe.getInput()));
+                builder.addOutputSlot(74, 6).add(recipe.getOutput());
 
-    }
+        }
 
-    @Override
-    public void draw(ElectricFurnaceRecipeType recipe, IRecipeSlotsView recipeSlotsView,
-            GuiGraphicsExtractor guiGraphics,
-            double mouseX,
-            double mouseY) {
-        super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
+        @Override
+        public void draw(ElectricFurnaceRecipeType recipe, IRecipeSlotsView recipeSlotsView,
+                        GuiGraphicsExtractor guiGraphics,
+                        double mouseX,
+                        double mouseY) {
+                super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
 
-        arrow.draw(guiGraphics, 29, 6);
+                arrow.draw(guiGraphics, 29, 6);
 
-        guiGraphics.text(font,
-                Component.literal(
-                        recipe.getTime() + " ticks"),
-                24, -2,
-                ClientUtils.defaultToolTipColor.getRGB(), false);
+                guiGraphics.text(font,
+                                Component.literal(
+                                                recipe.getTime() + " ticks"),
+                                24, -2,
+                                ClientUtils.defaultToolTipColor.getRGB(), false);
 
-    }
+        }
 
-    @Override
-    public Size setXY() {
-        return Size.of(96, 28);
-    }
+        @Override
+        public Size setXY() {
+                return Size.of(96, 28);
+        }
 
-    @Override
-    public MachineType<? extends Block, ? extends BlockEntity, ? extends AbstractContainerMenu, ? extends Recipe<?>> getMachine() {
-        return zMachines.ELECTRIC_FURNACE;
-    }
+        @Override
+        public MachineType<? extends Block, ? extends BlockEntity, ? extends AbstractContainerMenu, ? extends Recipe<?>> getMachine() {
+                return zMachines.ELECTRIC_FURNACE;
+        }
 
-    public static List<RecipeHolder<ElectricFurnaceRecipeType>> fromSmelting(List<RecipeHolder<SmeltingRecipe>> h) {
-        return h.stream()
-                .map(s -> new RecipeHolder<ElectricFurnaceRecipeType>(
-                        ResourceKey.create(Registries.RECIPE, x.rl(
-                                MODULE_ID,
-                                zMachines.ELECTRIC_FURNACE.id()
-                                        + "_generated_"
-                                        + s.id().identifier()
-                                                .getPath()
-                                                .replace("/",
-                                                        "")))
-                        , ElectricFurnaceRecipeType.of(
-                                ElectricFurnaceBE
-                                        .getCalculatedDelay(
-                                                s.value().cookingTime()),
-                                Config.MACHINE_FURNACE_PROCESS_VANILLA_FE_COST
-                                        .get(),false,
-                                x.itemSized(s.value().input()),
-                                ((SingleItemRecipeMixin) s
-                                        .value())
-                                        .getResult()))
-                ).toList();
+        public static List<RecipeHolder<ElectricFurnaceRecipeType>> fromSmelting(List<RecipeHolder<SmeltingRecipe>> h) {
+                return h.stream()
+                                .map(s -> new RecipeHolder<ElectricFurnaceRecipeType>(
+                                                ResourceKey.create(Registries.RECIPE, x.rl(
+                                                                MODULE_ID,
+                                                                zMachines.ELECTRIC_FURNACE.id()
+                                                                                + "_generated_"
+                                                                                + s.id().identifier()
+                                                                                                .getPath()
+                                                                                                .replace("/",
+                                                                                                                ""))),
+                                                ElectricFurnaceRecipeType.of(
+                                                                ElectricFurnaceBE
+                                                                                .getCalculatedDelay(
+                                                                                                s.value().cookingTime()),
+                                                                Config.MACHINE_FURNACE_PROCESS_VANILLA_FE_COST
+                                                                                .get(),
+                                                                x.itemSized(s.value().input()),
+                                                                ((SingleItemRecipeMixin) s
+                                                                                .value())
+                                                                                .getResult())))
+                                .toList();
 
-    }
+        }
 
 }
