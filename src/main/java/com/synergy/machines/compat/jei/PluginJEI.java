@@ -15,6 +15,8 @@ import com.synergy.machines.init.builders.macerator.MaceratorScreen;
 import com.synergy.machines.init.builders.melter.MelterScreen;
 import com.synergy.machines.init.builders.rock_crusher.RockCrusherScreen;
 import com.synergy.machines.init.types.zMachines;
+import com.synergy.machines.init.types.zRecipeTypes;
+
 import mezz.jei.api.*;
 import mezz.jei.api.registration.*;
 import net.minecraft.resources.Identifier;
@@ -38,7 +40,8 @@ public class PluginJEI implements IModPlugin {
                 r.addCraftingStation(MaceratorCategory.TYPE, x.item(zMachines.MACERATOR.item().get()));
                 r.addCraftingStation(MelterCategory.TYPE, x.item(zMachines.ELECTRIC_MELTER.item().get()));
                 r.addCraftingStation(RockCrusherCategory.TYPE, x.item(zMachines.ROCK_CRUSHER.item().get()));
-                r.addCraftingStation(FrameworkCategory.TYPE, x.item(zMachines.FRAMEWORK.item().get()));
+                r.addCraftingStation(FrameworkStepCategory.TYPE, x.item(zMachines.FRAMEWORK.item().get()));
+                r.addCraftingStation(FrameworkGenCategory.TYPE, x.item(zMachines.FRAMEWORK.item().get()));
         }
 
         @Override
@@ -54,7 +57,8 @@ public class PluginJEI implements IModPlugin {
                                 new MaceratorCategory(helper),
                                 new MelterCategory(helper),
                                 new RockCrusherCategory(helper),
-                                new FrameworkCategory(helper));
+                                new FrameworkStepCategory(helper),
+                                new FrameworkGenCategory(helper));
         }
 
         @Override
@@ -87,8 +91,11 @@ public class PluginJEI implements IModPlugin {
                 r.addRecipes(RockCrusherCategory.TYPE,
                                 getRecipes(zMachines.ROCK_CRUSHER.recipe().getType()));
 
-                r.addRecipes(FrameworkCategory.TYPE,
+                r.addRecipes(FrameworkStepCategory.TYPE,
                                 getRecipes(zMachines.FRAMEWORK.recipe().getType()));
+
+                r.addRecipes(FrameworkGenCategory.TYPE,
+                                getRecipes(zRecipeTypes.FRAMEWORK_GENERATOR.getType()));
 
         }
 

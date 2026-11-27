@@ -29,6 +29,11 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                         add(MODULE_ID + ".jei." + m.id(), named(m.item()) + " Recipes");
                 });
 
+                add(MODULE_ID + ".jei." + zMachines.FRAMEWORK.id() + ".step",
+                                named(zMachines.FRAMEWORK.item()) + " Process Recipes");
+                add(MODULE_ID + ".jei." + zMachines.FRAMEWORK.id() + ".gen",
+                                named(zMachines.FRAMEWORK.item()) + " Generator Recipes");
+
                 addBlock(zBlocks.SOLAR_PANEL, "Solar Panel");
                 addBlock(zBlocks.LUNAR_PANEL, "Lunar Panel");
 
@@ -37,24 +42,24 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 advKey(zMachines.ALLOY_SMELTER.id(), "Mix stuff", "Craft an alloy smelter");
                 advKey(zMachines.CASTING_FACTORY.id(), "Cool it down!",
                                 "Craft a casting factory");
-                advKey(  zMachines.COMPRESSOR.id(), "Don't put your finger here!",
+                advKey(zMachines.COMPRESSOR.id(), "Don't put your finger here!",
                                 "Craft a compressor");
-                advKey( zMachines.ELECTRIC_FURNACE.id(), "Not an Iron Furnace",
+                advKey(zMachines.ELECTRIC_FURNACE.id(), "Not an Iron Furnace",
                                 "Craft an electric furnace");
-                advKey( zMachines.EXTRACTOR.id(), "Extract the essential",
+                advKey(zMachines.EXTRACTOR.id(), "Extract the essential",
                                 "Craft an extractor");
-                advKey( zMachines.MACERATOR.id(), "Crush into dusts",
+                advKey(zMachines.MACERATOR.id(), "Crush into dusts",
                                 "Craft a macerator to process items into dusts");
-                advKey( zMachines.ELECTRIC_MELTER.id(), "High temperatures",
+                advKey(zMachines.ELECTRIC_MELTER.id(), "High temperatures",
                                 "Craft an electric melter");
-                advKey( zMachines.ROCK_CRUSHER.id(), "Rock 'n' Roll", "Craft a rock crusher");
+                advKey(zMachines.ROCK_CRUSHER.id(), "Rock 'n' Roll", "Craft a rock crusher");
 
-                advKey( "solar_panel", "Eco Green Energy for you", "Craft a solar panel");
-                advKey( "lunar_panel", "Light up on night", "Craft a lunar panel");
+                advKey("solar_panel", "Eco Green Energy for you", "Craft a solar panel");
+                advKey("lunar_panel", "Light up on night", "Craft a lunar panel");
 
-                advKey( "machine_frame", "The core of everything", "Obtain a machine frame");
+                advKey("machine_frame", "The core of everything", "Obtain a machine frame");
 
-                advKey( "wrought_iron_ingot", "One shade of gray",
+                advKey("wrought_iron_ingot", "One shade of gray",
                                 "Combine some carbon dust with an iron ingot");
 
                 add(MODULE_ID + ".advancement.root." + MODULE_ID, "Industrial Machines");
