@@ -480,11 +480,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                 factoryRecipe(output, zMachines.MACERATOR, Items.COBBLESTONE, Items.GRAVEL, false);
                 factoryRecipe(output, zMachines.MACERATOR, Items.STONE, Items.COBBLESTONE, false);
                 factoryRecipe(output, zMachines.MACERATOR, Items.GRAVEL, Items.SAND, false);
-                factoryRecipe(output, zMachines.ELECTRIC_FURNACE, Items.SAND, Items.GLASS, true);
-                factoryRecipe(output, zMachines.ELECTRIC_FURNACE, Items.COBBLESTONE, Items.STONE, true);
-
                 factoryRecipe(output, zMachines.MACERATOR, Items.DEEPSLATE, Items.COBBLED_DEEPSLATE, false);
-                factoryRecipe(output, zMachines.ELECTRIC_FURNACE, Items.COBBLED_DEEPSLATE, Items.DEEPSLATE, true);
 
         }
 
@@ -553,13 +549,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                 if (!onlyFrame) {
                         if (machine == zMachines.MACERATOR)
                                 MaceratorRecipeBuilder.of(registries)
-                                                .input(input)
-                                                .output(output)
-                                                .unlockedBy(input)
-                                                .save(c);
-
-                        if (machine == zMachines.ELECTRIC_FURNACE)
-                                ElectricFurnaceRecipeBuilder.of(registries)
                                                 .input(input)
                                                 .output(output)
                                                 .unlockedBy(input)
