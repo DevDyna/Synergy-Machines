@@ -4,10 +4,12 @@ import static com.synergy.machines.Main.MODULE_ID;
 
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
 import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
+import com.synergy.machines.Config;
 import com.synergy.machines.init.Material;
 import com.synergy.machines.init.types.*;
 
 import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
 public class DataLang extends LanguageProvider implements LangGenerators {
@@ -39,6 +41,11 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 addBlock(zBlocks.MACHINE_FRAME, "Machine Frame");
 
+                add(MODULE_ID + ".creative_tab." + MODULE_ID, "Synergy : Machines");
+
+                // advancements
+                // TODO framework
+
                 advKey(zMachines.ALLOY_SMELTER.id(), "Mix stuff", "Craft an alloy smelter");
                 advKey(zMachines.CASTING_FACTORY.id(), "Cool it down!",
                                 "Craft a casting factory");
@@ -66,50 +73,63 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 add(MODULE_ID + ".advancement.root." + MODULE_ID + ".desc",
                                 "The world need something to be more nicer");
 
-                add(MODULE_ID + ".creative_tab." + MODULE_ID, "Synergy : Machines");
+                // config
 
-                add(MODULE_ID + ".configuration.machines", "Machine Configuration");
+                // TODO rework some display names to be more shorts
 
-                add(MODULE_ID + ".configuration.solar_panel_fe_max", "Solar Panels FE Capacity");
-                add(MODULE_ID + ".configuration.solar_panel_fe_gen", "Solar Panels FE every tick");
-                add(MODULE_ID + ".configuration.solar_panel_disable_seesky", "Solar Panels require to see the sky");
+                addConfigTitle("core", "Base Machine and Upgrades");
 
-                add(MODULE_ID + ".configuration.enable_shift_invert_facing",
-                                "Allow to place any machine on the opposite side when pressed shift during the placement");
-
-                add(MODULE_ID + ".configuration.slot_logging",
-                                "Enable slot logging on quick-move action");
-
-                add(MODULE_ID + ".configuration.base_machine_max_fe", "Base max energy stored");
-
-                add(MODULE_ID + ".configuration.max_speed_upgrades",
+                addConfigKey(Config.MACHINE_MAX_FE, "Base max energy stored");
+                addConfigKey(Config.MACHINE_MAX_SPEED_UPGRADES_TYPE,
                                 "Max Speed Increaser Upgrade Types usable foreach machine");
-                add(MODULE_ID + ".configuration.max_energy_upgrades",
+                addConfigKey(Config.MACHINE_MAX_ENERGY_EFFICIENCY_UPGRADES_TYPE,
                                 "Max Energy Efficiency Upgrade Types usable foreach machine");
-                add(MODULE_ID + ".configuration.max_luck_upgrades",
+                addConfigKey(Config.MACHINE_MAX_LUCK_UPGRADES_TYPE,
                                 "Max Secondary Output Increaser Upgrade Types usable foreach machine");
-                add(MODULE_ID + ".configuration.max_fluid_upgrades",
+                addConfigKey(Config.MACHINE_MAX_FLUID_UPGRADES_TYPE,
                                 "Max Fluid Efficiency Upgrade Types usable foreach machine");
+                addConfigKey(Config.MACHINE_MINIMAL_TICK_DELAY, "Minimal tick delay based on upgrade installed");
+                addConfigKey(Config.MACHINE_MINIMAL_FE_COST, "Minimal Energy cost based on upgrade installed");
+                addConfigKey(Config.MACHINE_MINIMAL_FLUID_COST, "Minimal Fluid cost based on upgrade installed");
+                addConfigKey(Config.MACHINE_MAXIMAL_LUCK, "Maximal Secondary Chance based on upgrade installed");
 
-                add(MODULE_ID + ".configuration.min_tick_rate", "Minimal tick delay based on upgrade installed");
-                add(MODULE_ID + ".configuration.min_fe_cost", "Minimal Energy cost based on upgrade installed");
-                add(MODULE_ID + ".configuration.min_mb_cost", "Minimal Fluid cost based on upgrade installed");
-                add(MODULE_ID + ".configuration.max_luck", "Maximal Secondary Chance based on upgrade installed");
+                addConfigTitle("debug", "Debug");
 
-                add(MODULE_ID + ".configuration.disable_ms_firewall",
-                                "Disable crash safer when an Industrial Machine is corrupted");
+                addConfigKey(Config.MACHINE_SLOT_LOGGING, "Enable slot logging on quick-move action");
 
-                add(MODULE_ID + ".configuration.machine_furnace_disable_vanilla", "Disable Vanilla Recipes");
-                add(MODULE_ID + ".configuration.machine_furnace_vanilla_fe_cost",
-                                "Vanilla Recipe Base FE consumed every tick");
-                add(MODULE_ID + ".configuration.machine_furnace_vanilla_disable_tick_reducer",
-                                "Disable Vanilla Recipe Tick Reducer");
-                add(MODULE_ID + ".configuration.machine_furnace_vanilla_min_tick_delay",
-                                "Vanilla Recipe Mininal Tick Delay");
-                add(MODULE_ID + ".configuration.machine_furnace_vanilla_percentuage_tick_delay",
+                addConfigTitle("solar_panels", "Solar Panels");
+
+                addConfigKey(2, Config.SOLAR_PANEL_FE_GEN, "FE production every tick");
+                addConfigKey(2, Config.SOLAR_PANEL_MAX_FE, "FE Capacity");
+                addConfigKey(2, Config.SOLAR_PANEL_DISABLE_CHECK_SEE_SKY, "Disable condition to see the sky");
+
+                addConfigTitle("machines", "Machines");
+
+                addConfigTitle("electric_furnace", "Electric Furnace");
+
+                addConfigKey(2, Config.ElectricFurnace.DISABLE_VANILLA,
+                                "Disable Vanilla Smelting Recipes on Electric Furnace");
+                addConfigKey(2, Config.ElectricFurnace.VANILLA_FE_COST,
+                                "Base FE consumed every tick on Vanilla Smelting");
+                addConfigKey(2, Config.ElectricFurnace.DISABLE_VANILLA_TICK_REDUCER,
+                                "Disable Tick Reducer on Vanilla Smelting");
+                addConfigKey(2, Config.ElectricFurnace.VANILLA_MIN_TICK_DELAY, "Vanilla Recipe Minimal Tick Delay");
+                addConfigKey(2, Config.ElectricFurnace.VANILLA_PERCENTUAGE_TICK_DELAY,
                                 "Vanilla Recipe Tick Delay reduction of total Tick Delay");
 
-                // debug
+                addConfigTitle("framework", "Framework");
+
+                addConfigKey(2, Config.Framework.BASE_FE_COST, "Base FE cost every tick");
+                addConfigKey(2, Config.Framework.BASE_TICK_DELAY, "Base Tick delay");
+                addConfigKey(2, Config.Framework.DISABLE_VANILLA, "Disable Vanilla Smelting Recipes on Framework");
+                addConfigKey(2, Config.Framework.VANILLA_FE_COST, "Base FE consumed every tick on Vanilla Smelting");
+                addConfigKey(2, Config.Framework.DISABLE_VANILLA_TICK_REDUCER,
+                                "Disable Tick Reducer on Vanilla Smelting");
+                addConfigKey(2, Config.Framework.VANILLA_MIN_TICK_DELAY, "Vanilla Recipe Minimal Tick Delay");
+                addConfigKey(2, Config.Framework.VANILLA_PERCENTUAGE_TICK_DELAY,
+                                "Vanilla Recipe Tick Delay reduction of total Tick Delay");
+
+                // debug and misc
 
                 add(MODULE_ID + ".gui.button.debug.active", "Deactive debug screen vision");
                 add(MODULE_ID + ".gui.button.debug.deactive", "Active debug screen vision");
@@ -134,6 +154,11 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 add(MODULE_ID + ".gui.progress.eta", "ETA : %s");
 
+        }
+
+        // TODO API : move to api
+        private <T extends ModConfigSpec.ConfigValue<?>> void addConfigKey(int deep, T key, String display) {
+                this.addConfigEntry((String) key.getPath().get(deep), display);
         }
 
 }

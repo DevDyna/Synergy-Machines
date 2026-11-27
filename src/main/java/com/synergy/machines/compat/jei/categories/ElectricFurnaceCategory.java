@@ -83,8 +83,14 @@ public class ElectricFurnaceCategory extends BaseMachineRecipeCategory<ElectricF
                                                 ElectricFurnaceRecipeType.of(
                                                                 ElectricFurnaceBE
                                                                                 .getCalculatedDelay(
-                                                                                                s.value().cookingTime()),
-                                                                Config.MACHINE_FURNACE_PROCESS_VANILLA_FE_COST
+                                                                                                s.value().cookingTime(),
+                                                                                                Config.ElectricFurnace.DISABLE_VANILLA_TICK_REDUCER
+                                                                                                                .get(),
+                                                                                                Config.ElectricFurnace.VANILLA_MIN_TICK_DELAY
+                                                                                                                .get(),
+                                                                                                Config.ElectricFurnace.VANILLA_PERCENTUAGE_TICK_DELAY
+                                                                                                                .get()),
+                                                                Config.ElectricFurnace.VANILLA_FE_COST
                                                                                 .get(),
                                                                 x.itemSized(s.value().input()),
                                                                 ((SingleItemRecipeMixin) s

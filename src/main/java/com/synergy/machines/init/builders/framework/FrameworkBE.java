@@ -9,10 +9,13 @@ import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
+import com.devdyna.cakesticklib.setup.mixin.SingleItemRecipeMixin;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
+import com.synergy.machines.Config;
 import com.synergy.machines.api.machine.BaseMachineBE;
 import com.synergy.machines.api.machine.BaseMachineMenu;
 import com.synergy.machines.api.machine.recipe.recipe_input.dualwithItem;
+import com.synergy.machines.init.builders.furnace.ElectricFurnaceBE;
 import com.synergy.machines.init.types.zMachines;
 import com.synergy.machines.init.types.zRecipeTypes;
 
@@ -64,8 +67,48 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         return 16;
     }
 
+    @Override
+    public FluidStacksResourceHandler getFluidStorage() {
+        return getData(LibHandlers.FLUID_STORAGE);
+    }
+
+    @Override
+    public int getTankCapacity() {
+        return 1000;
+    }
+
+    @Override
+    public int getTanks() {
+        return 2;
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        output.putInt("gen_progress", generator == null ? 0 : generator.value());
+        super.saveAdditional(output);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        if (generator != null)
+            input.getInt("gen_progress").ifPresent(generator::setValue);
+        super.loadAdditional(input);
+    }
+
     public FrameworkBE(BlockPos pos, BlockState blockState) {
         this(zMachines.FRAMEWORK.blockentity().get(), pos, blockState);
+    }
+
+    @Override
+    public boolean cancel() {
+        cached = new ArrayList<>(Collections.nCopies(5, null));
+        return super.cancel();
+    }
+
+    @Override
+    public void onContentsChanged(int i, ItemStack c) {
+        cancel();
+        super.onContentsChanged(i, c);
     }
 
     @Override
@@ -140,10 +183,9 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     }
 
     // TODO config
-    public static final int BASE_FE_COST = 100;
-    public static final int BASE_TICK_DELAY = 40;
 
-    private List<CachedRecipe> result = new ArrayList<>(Collections.nCopies(5, null));
+
+    private List<CachedRecipe> cached = new ArrayList<>(Collections.nCopies(5, null));
 
     private record CachedRecipe(int source, int consume, ItemStackTemplate result) {
 
@@ -153,19 +195,6 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     public Ticker getGen() {
         return generator;
-    }
-
-    @Override
-    protected void saveAdditional(ValueOutput output) {
-        output.putInt("gen_progress", generator == null ? 0 : generator.value());
-        super.saveAdditional(output);
-    }
-
-    @Override
-    protected void loadAdditional(ValueInput input) {
-        if (generator != null)
-            input.getInt("gen_progress").ifPresent(generator::setValue);
-        super.loadAdditional(input);
     }
 
     private int processGen() {
@@ -210,15 +239,44 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     }
 
+    private record MultiMachineRecipe(int ticks, int fe, int consume, ItemStackTemplate result) {
+    }
+
+    private MultiMachineRecipe getMultiRecipe(ItemStack input, ItemStack machine) {
+
+        var framework = getRecipes(level, zMachines.FRAMEWORK,
+                new ItemInput.dual(input, machine));
+
+        var smelting = ElectricFurnaceBE.getSmeltingRecipes(level, input);
+
+        if (!framework.isEmpty())
+            return new MultiMachineRecipe(
+                    framework.get().value().getTime(), framework.get().value().getEnergy(),
+                    framework.get().value().getInput().count(), framework.get().value().getOutput());
+
+        if (machine.is(zMachines.ELECTRIC_FURNACE.item().get())
+                && !Config.Framework.DISABLE_VANILLA.get())
+            if (!smelting.isEmpty())
+                return new MultiMachineRecipe(
+                        ElectricFurnaceBE.getCalculatedDelay(smelting.get().value().cookingTime(),
+                                Config.Framework.DISABLE_VANILLA_TICK_REDUCER.get(),
+                                Config.Framework.VANILLA_MIN_TICK_DELAY.get(),
+                                Config.Framework.VANILLA_PERCENTUAGE_TICK_DELAY.get()),
+                        Config.Framework.VANILLA_FE_COST.get(), 1,
+                        ((SingleItemRecipeMixin) smelting.get().value()).getResult());
+
+        return null;
+    }
+
     @Override
     public boolean init() {
 
-        var gen = processGen(); // TODO rework to make it less wanky
+        var gen = processGen();
 
         if (gen == 0)
             generator = null;
 
-        var fe = gen + BASE_FE_COST;
+        var fe = gen + Config.Framework.BASE_FE_COST.get();
 
         if (getInput().isEmpty())
             return cancel();
@@ -227,33 +285,25 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             return cancel();
 
         int i = 0;
-        var tick = BASE_TICK_DELAY;
+        var tick = Config.Framework.BASE_TICK_DELAY.get();
 
-        result = new ArrayList<>(Collections.nCopies(5, null));
+        cached = new ArrayList<>(Collections.nCopies(5, null));
 
         while (i < MACHINE_SLOTS.size() && !getStackInSlot(MACHINE_SLOTS.get(i)).isEmpty()) {
 
             var index = (i == 0 ? INPUT_SLOT : OUTPUT_SLOTS.get(i - 1));
-            var input = getStackInSlot(index);
-            var machine = getStackInSlot(MACHINE_SLOTS.get(i));
-            var output = getStackInSlot(OUTPUT_SLOTS.get(i));
+            var recipe = getMultiRecipe(getStackInSlot(index), getStackInSlot(MACHINE_SLOTS.get(i)));
 
-            var r = getRecipes(level, zMachines.FRAMEWORK,
-                    new ItemInput.dual(input, machine));
-
-            if (r.isEmpty())
+            if (recipe == null)
                 break;
 
-            var recipe = r.get().value();
-
-            if (!checkSlot(output, recipe.getOutput().create()))
+            if (!checkSlot(getStackInSlot(OUTPUT_SLOTS.get(i)), recipe.result().create().copy()))
                 break;
 
-            result.set(i, new CachedRecipe(index,
-                    recipe.getInput().count(), recipe.getOutput()));
+            cached.set(i, new CachedRecipe(index, recipe.consume(), recipe.result()));
 
-            fe += recipe.getEnergy();
-            tick += recipe.getTime();
+            fe += recipe.fe();
+            tick += recipe.ticks();
             i++;
         }
 
@@ -273,27 +323,15 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     }
 
     @Override
-    public boolean cancel() {
-        result = new ArrayList<>(Collections.nCopies(5, null));
-        return super.cancel();
-    }
-
-    @Override
-    public void onContentsChanged(int i, ItemStack c) {
-        cancel();
-        super.onContentsChanged(i, c);
-    }
-
-    @Override
     public void result() {
 
-        if (result != null && !result.isEmpty()) {
+        if (cached != null && !cached.isEmpty()) {
 
-            for (var i = 0; i < result.size(); i++) {
-                if (result.get(i) == null)
+            for (var i = 0; i < cached.size(); i++) {
+                if (cached.get(i) == null)
                     continue;
 
-                var cache = result.get(i);
+                var cache = cached.get(i);
 
                 updateResource(ItemResource.of(cache.result()), OUTPUT_SLOTS.get(i), cache.result().count(), false);
                 updateResource(getItemStorage().getResource(cache.source()), cache.source(), cache.consume(), true);
@@ -301,21 +339,6 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
         }
 
-    }
-
-    @Override
-    public FluidStacksResourceHandler getFluidStorage() {
-        return getData(LibHandlers.FLUID_STORAGE);
-    }
-
-    @Override
-    public int getTankCapacity() {
-        return 1000;
-    }
-
-    @Override
-    public int getTanks() {
-        return 2;
     }
 
 }

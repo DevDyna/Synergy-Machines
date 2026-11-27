@@ -75,9 +75,13 @@ public class PluginJEI implements IModPlugin {
                 r.addRecipes(ElectricFurnaceCategory.TYPE,
                                 getRecipes(zMachines.ELECTRIC_FURNACE.recipe().getType()));
 
-                if (!Config.DISABLE_MACHINE_FURNACE_PROCESS_VANILLA.get())
+                if (!Config.ElectricFurnace.DISABLE_VANILLA.get())
                         r.addRecipes(ElectricFurnaceCategory.TYPE,
                                         ElectricFurnaceCategory.fromSmelting(getRecipes(RecipeType.SMELTING)));
+
+                if (!Config.Framework.DISABLE_VANILLA.get())
+                        r.addRecipes(FrameworkStepCategory.TYPE,
+                                        FrameworkStepCategory.fromSmelting(getRecipes(RecipeType.SMELTING)));
 
                 r.addRecipes(ExtractorCategory.TYPE,
                                 getRecipes(zMachines.EXTRACTOR.recipe().getType()));

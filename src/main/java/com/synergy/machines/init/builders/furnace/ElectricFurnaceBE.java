@@ -5,6 +5,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
+import com.devdyna.cakesticklib.setup.mixin.SingleItemRecipeMixin;
 import com.synergy.machines.Config;
 import com.synergy.machines.api.machine.BaseMachineBE;
 import com.synergy.machines.init.builders.furnace.recipe.ElectricFurnaceRecipeType;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -67,6 +69,14 @@ public class ElectricFurnaceBE extends BaseMachineBE {
 
     private MixedRecipeHolder holder;
 
+    public static Optional<RecipeHolder<SmeltingRecipe>> getSmeltingRecipes(Level level, ItemStack input) {
+        return getRecipes(level, RecipeType.SMELTING, new SingleRecipeInput(input));
+    }
+
+    public static Optional<RecipeHolder<ElectricFurnaceRecipeType>> getFurnaceRecipes(Level level, ItemStack input) {
+        return getRecipes(level, zMachines.ELECTRIC_FURNACE.recipe().getType(), new ItemInput.simple(input));
+    }
+
     @Override
     public boolean init() {
 
@@ -75,18 +85,13 @@ public class ElectricFurnaceBE extends BaseMachineBE {
 
         enableProgress();
 
-        Optional<RecipeHolder<ElectricFurnaceRecipeType>> r = level.getServer().getRecipeManager()
-                .getRecipeFor(zMachines.ELECTRIC_FURNACE.recipe().getType(),
-                        new ItemInput.simple(getInput()), level);
-
-        Optional<RecipeHolder<SmeltingRecipe>> r2 = level.getServer().getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(getInput()), level);
-
+        var r = getFurnaceRecipes(level, getInput());
+        var r2 = getSmeltingRecipes(level, getInput());
         ElectricFurnaceRecipeType electric = null;
         SmeltingRecipe smelting = null;
 
         if (r.isEmpty()) {
-            if (r2.isEmpty() || Config.DISABLE_MACHINE_FURNACE_PROCESS_VANILLA.get())
+            if (r2.isEmpty() || Config.ElectricFurnace.DISABLE_VANILLA.get())
                 return cancel();
 
             smelting = r2.get().value();
@@ -100,7 +105,7 @@ public class ElectricFurnaceBE extends BaseMachineBE {
                         : electric.getTime()),
 
                 (r.isEmpty()
-                        ? Config.MACHINE_FURNACE_PROCESS_VANILLA_FE_COST.get()
+                        ? Config.ElectricFurnace.VANILLA_FE_COST.get()
                         : electric.getEnergy()),
 
                 (r.isEmpty()
@@ -108,12 +113,11 @@ public class ElectricFurnaceBE extends BaseMachineBE {
                         : electric.getInput().count()),
 
                 (r.isEmpty()
-                        ? smelting.assemble(new SingleRecipeInput(getInput())).copy()
+                        ? ((SingleItemRecipeMixin) smelting).getResult().create()
                         : electric.getOutput().create()));
 
-        if (!checkSlot(getOutput(), holder.output)) 
+        if (!checkSlot(getOutput(), holder.output))
             return cancel();
-        
 
         if (!calculateAndConsumeFE(holder.fe))
             return cancel();
@@ -133,12 +137,15 @@ public class ElectricFurnaceBE extends BaseMachineBE {
         updateResource(getItemStorage().getResource(INPUT_SLOT), INPUT_SLOT, holder.amount_consumed, true);
     }
 
-  
+    public static int getCalculatedDelay(int time, boolean reducer, int min, int percent) {
+        return reducer ? time : Math.max(min, time * percent / 100);
+    }
 
-    public static int getCalculatedDelay(int time) {
-        return Config.DISABLE_MACHINE_FURNACE_VANILLA_TICK_REDUCER.get() ? time
-                : Math.max(Config.MACHINE_FURNACE_PROCESS_VANILLA_MIN_TICK_DELAY.get(), time
-                        * Config.MACHINE_FURNACE_PROCESS_VANILLA_PERCENTUAGE_TICK_DELAY.get() / 100);
+    private static int getCalculatedDelay(int time) {
+        return getCalculatedDelay(time,
+                Config.ElectricFurnace.DISABLE_VANILLA_TICK_REDUCER.get(),
+                Config.ElectricFurnace.VANILLA_MIN_TICK_DELAY.get(),
+                Config.ElectricFurnace.VANILLA_PERCENTUAGE_TICK_DELAY.get());
     }
 
     private record MixedRecipeHolder(int tick, int fe, int amount_consumed, ItemStack output) {
