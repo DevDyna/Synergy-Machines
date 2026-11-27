@@ -1,20 +1,17 @@
 package com.synergy.machines.compat.jei.categories;
 
 import com.devdyna.cakesticklib.api.primitive.Size;
-import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.compat.jei.categories.api.BaseMachineRecipeCategory;
 import com.synergy.machines.init.builders.macerator.recipe.MaceratorRecipeType;
 import com.synergy.machines.init.types.zMachines;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -25,12 +22,6 @@ public class MaceratorCategory extends BaseMachineRecipeCategory<MaceratorRecipe
 
         public MaceratorCategory(IGuiHelper h) {
                 super(h);
-                this.arrow = helper
-                                .drawableBuilder(x.rl("minecraft",
-                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
-                                                0, 0, 24, 16)
-                                .setTextureSize(24, 16).buildAnimated(60,
-                                                IDrawableAnimated.StartDirection.LEFT, false);
         }
 
         public static final IRecipeType<RecipeHolder<MaceratorRecipeType>> TYPE = IRecipeType
@@ -56,25 +47,21 @@ public class MaceratorCategory extends BaseMachineRecipeCategory<MaceratorRecipe
 
         @Override
         public void draw(MaceratorRecipeType recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics,
-                        double mouseX,
-                        double mouseY) {
+                        double mouseX, double mouseY) {
                 super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
 
-                arrow.draw(guiGraphics, 29, 15);
-
-                guiGraphics.text(font,
-                                Component.literal(
-                                                recipe.getTime() + " ticks"),
-                                22, 2,
-                                ClientUtils.defaultToolTipColor.getRGB(), false);
-
                 if (recipe.getSecondaryOutput() != null)
-                        drawCenteredString(guiGraphics, font,
-                                        Component.literal(
-                                                        ((int) (recipe.getSecondaryOutput().chance() * 100)) + "%"),
-                                        60, 36,
-                                        ClientUtils.defaultToolTipColor.getRGB(), false);
+                        renderChanceText(guiGraphics, recipe.getSecondaryOutput().chance(), 60, 36);
+        }
 
+        @Override
+        public Size tickPos(MaceratorRecipeType recipe) {
+                return Size.of(22, 2);
+        }
+
+        @Override
+        public Size getRecipeArrowXY() {
+                return Size.of(29, 15);
         }
 
         @Override

@@ -3,7 +3,6 @@ package com.synergy.machines.compat.jei.categories;
 import com.devdyna.cakesticklib.api.compat.jei.JEIFluidTankHelper;
 import com.devdyna.cakesticklib.api.primitive.Size;
 import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput;
-import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.ColorUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
@@ -11,7 +10,6 @@ import com.synergy.machines.compat.jei.categories.api.BaseMachineRecipeCategory;
 import com.synergy.machines.init.builders.rock_crusher.recipe.RockCrusherRecipeType;
 import com.synergy.machines.init.types.zMachines;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -27,12 +25,6 @@ public class RockCrusherCategory extends BaseMachineRecipeCategory<RockCrusherRe
 
         public RockCrusherCategory(IGuiHelper h) {
                 super(h);
-                this.arrow = helper
-                                .drawableBuilder(x.rl("minecraft",
-                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
-                                                0, 0, 24, 16)
-                                .setTextureSize(24, 16).buildAnimated(60,
-                                                IDrawableAnimated.StartDirection.LEFT, false);
         }
 
         public static final IRecipeType<RecipeHolder<RockCrusherRecipeType>> TYPE = IRecipeType
@@ -66,12 +58,6 @@ public class RockCrusherCategory extends BaseMachineRecipeCategory<RockCrusherRe
                         GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
                 super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
 
-                arrow.draw(guiGraphics, 43 - 1, 35);
-
-                guiGraphics.text(font, recipe.getTime() + " ticks",
-                                24 - 10 - 10, 15,
-                                ClientUtils.defaultToolTipColor.getRGB(), false);
-
                 var stack = guiGraphics.pose();
                 stack.pushMatrix();
                 stack.scale(0.6F, 0.6F);
@@ -85,6 +71,16 @@ public class RockCrusherCategory extends BaseMachineRecipeCategory<RockCrusherRe
                                         ColorUtils.WHITE.WHITE.getRGB());
                 stack.popMatrix();
 
+        }
+
+        @Override
+        public Size tickPos(RockCrusherRecipeType recipe) {
+                return Size.of(24 - 10 - 10, 15);
+        }
+
+        @Override
+        public Size getRecipeArrowXY() {
+                return Size.of(43 - 1, 35);
         }
 
         @Override

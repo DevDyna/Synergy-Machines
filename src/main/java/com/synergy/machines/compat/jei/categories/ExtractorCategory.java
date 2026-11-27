@@ -2,20 +2,17 @@ package com.synergy.machines.compat.jei.categories;
 
 import com.devdyna.cakesticklib.api.compat.jei.JEIFluidTankHelper;
 import com.devdyna.cakesticklib.api.primitive.Size;
-import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.compat.jei.categories.api.BaseMachineRecipeCategory;
 import com.synergy.machines.init.builders.extractor.recipe.ExtractorRecipeType;
 import com.synergy.machines.init.types.zMachines;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -26,12 +23,6 @@ public class ExtractorCategory extends BaseMachineRecipeCategory<ExtractorRecipe
 
         public ExtractorCategory(IGuiHelper h) {
                 super(h);
-                this.arrow = helper
-                                .drawableBuilder(x.rl("minecraft",
-                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
-                                                0, 0, 24, 16)
-                                .setTextureSize(24, 16).buildAnimated(60,
-                                                IDrawableAnimated.StartDirection.LEFT, false);
         }
 
         public static final IRecipeType<RecipeHolder<ExtractorRecipeType>> TYPE = IRecipeType
@@ -59,25 +50,22 @@ public class ExtractorCategory extends BaseMachineRecipeCategory<ExtractorRecipe
 
         @Override
         public void draw(ExtractorRecipeType recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics,
-                        double mouseX,
-                        double mouseY) {
+                        double mouseX, double mouseY) {
                 super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
 
-                arrow.draw(guiGraphics, 29, 6);
-
-                guiGraphics.text(font,
-                                Component.literal(
-                                                recipe.getTime() + " ticks"),
-                                24, -2,
-                                ClientUtils.defaultToolTipColor.getRGB(), false);
-
                 if (recipe.getOutput() != null)
-                drawCenteredString(guiGraphics, font,
-                                        Component.literal(
-                                                        ((int) (recipe.getOutput().chance() * 100)) + "%"),
-                                        65, 10,
-                                        ClientUtils.defaultToolTipColor.getRGB(), false);
+                        renderChanceText(guiGraphics, recipe.getOutput().chance(), 65, 10);
 
+        }
+
+        @Override
+        public Size tickPos(ExtractorRecipeType recipe) {
+                return Size.of(24, -2);
+        }
+
+        @Override
+        public Size getRecipeArrowXY() {
+                return Size.of(29, 6);
         }
 
         @Override

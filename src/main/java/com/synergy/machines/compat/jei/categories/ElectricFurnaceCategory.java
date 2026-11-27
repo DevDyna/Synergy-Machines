@@ -5,7 +5,6 @@ import static com.synergy.machines.Main.MODULE_ID;
 import java.util.List;
 
 import com.devdyna.cakesticklib.api.primitive.Size;
-import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.mixin.SingleItemRecipeMixin;
 import com.synergy.machines.Config;
@@ -16,14 +15,10 @@ import com.synergy.machines.init.builders.furnace.recipe.ElectricFurnaceRecipeTy
 import com.synergy.machines.init.types.zMachines;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawableAnimated;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.Recipe;
@@ -36,12 +31,6 @@ public class ElectricFurnaceCategory extends BaseMachineRecipeCategory<ElectricF
 
         public ElectricFurnaceCategory(IGuiHelper h) {
                 super(h);
-                this.arrow = helper
-                                .drawableBuilder(x.rl("minecraft",
-                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
-                                                0, 0, 24, 16)
-                                .setTextureSize(24, 16).buildAnimated(60,
-                                                IDrawableAnimated.StartDirection.LEFT, false);
         }
 
         public static final IRecipeType<RecipeHolder<ElectricFurnaceRecipeType>> TYPE = IRecipeType
@@ -61,20 +50,13 @@ public class ElectricFurnaceCategory extends BaseMachineRecipeCategory<ElectricF
         }
 
         @Override
-        public void draw(ElectricFurnaceRecipeType recipe, IRecipeSlotsView recipeSlotsView,
-                        GuiGraphicsExtractor guiGraphics,
-                        double mouseX,
-                        double mouseY) {
-                super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
+        public Size tickPos(ElectricFurnaceRecipeType recipe) {
+                return Size.of(24, -2);
+        }
 
-                arrow.draw(guiGraphics, 29, 6);
-
-                guiGraphics.text(font,
-                                Component.literal(
-                                                recipe.getTime() + " ticks"),
-                                24, -2,
-                                ClientUtils.defaultToolTipColor.getRGB(), false);
-
+        @Override
+        public Size getRecipeArrowXY() {
+                return Size.of(29, 6);
         }
 
         @Override
