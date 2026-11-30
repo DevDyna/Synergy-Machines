@@ -33,4 +33,8 @@ public class FrameworkBlock extends BaseMachineBlock implements BucketUpgradable
         return bucketAction(stack, state, level, pos, player, hand, hitResult);
     }
 
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+
+    }
 }
