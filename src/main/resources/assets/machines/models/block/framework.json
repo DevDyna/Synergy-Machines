@@ -2,6 +2,7 @@
   "format_version": "1.9.0",
   "parent": "block/block",
   "credit": "Made with Blockbench",
+  "render_type": "cutout",
   "textures": {
     "2": "machines:block/machine/frame/basic/bottom",
     "4": "machines:block/machine/frame/basic/encased",
