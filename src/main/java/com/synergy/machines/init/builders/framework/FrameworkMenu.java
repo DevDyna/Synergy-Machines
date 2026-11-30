@@ -75,4 +75,6 @@ public class FrameworkMenu extends BaseMachineMenu {
                 .setAll(ResourceType.OUTPUT, Range.of(7, 11));
     }
 
+    //TODO BUG : gui: 46 machine : 10 doesn't quickStackMove doesn't work
+
 }
