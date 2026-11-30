@@ -3,9 +3,12 @@ package com.synergy.machines.init.builders.framework;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+
 import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
+import com.devdyna.cakesticklib.api.aspect.logic.SynchedClient;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
@@ -20,6 +23,14 @@ import com.synergy.machines.init.types.zMachines;
 import com.synergy.machines.init.types.zRecipeTypes;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerChunkCache;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -33,7 +44,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Fluid {
+public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Fluid, SynchedClient {
 
     public static final int INPUT_SLOT = 4;
     public static final int CATALYST_SLOT = 5;
@@ -108,6 +119,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     @Override
     public void onContentsChanged(int i, ItemStack c) {
         cancel();
+        update();
         super.onContentsChanged(i, c);
     }
 
@@ -183,7 +195,6 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     }
 
     // TODO config
-
 
     private List<CachedRecipe> cached = new ArrayList<>(Collections.nCopies(5, null));
 
@@ -338,6 +349,54 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             }
 
         }
+
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider p) {
+        return saveWithoutMetadata(p);
+    }
+
+    @Override
+    public void handleUpdateTag(ValueInput i) {
+        loadAdditional(i);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        this.setChanged();
+        update();
+    }
+
+    @Override
+    public void update() {
+        if (level instanceof ServerLevel server) {
+            var chunk = server.getChunkAt(getBlockPos());
+            if (Objects.requireNonNull(chunk.getLevel()).getChunkSource() instanceof ServerChunkCache cache)
+                cache.chunkMap.getPlayers(chunk.getPos(), false)
+                        .forEach(p -> p.connection.send(Objects.requireNonNull(getUpdatePacket())));
+        }
+    }
+
+    @Override
+    public void onDataPacket(Connection c, ValueInput i) {
+        super.onDataPacket(c, i);
+        loadAdditional(i);
+    }
+
+    @Override
+    public void tickBoth() {
+        super.tickServer();
+    }
+
+    @Override
+    public void tickServer() {
 
     }
 

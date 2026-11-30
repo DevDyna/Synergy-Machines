@@ -4,6 +4,7 @@ import com.synergy.machines.init.builders.alloy_smelter.AlloySmelterScreen;
 import com.synergy.machines.init.builders.caster.CasterScreen;
 import com.synergy.machines.init.builders.compressor.CompressorScreen;
 import com.synergy.machines.init.builders.extractor.ExtractorScreen;
+import com.synergy.machines.init.builders.framework.FrameworkRenderer;
 import com.synergy.machines.init.builders.framework.FrameworkScreen;
 import com.synergy.machines.init.builders.furnace.ElectricFurnaceScreen;
 import com.synergy.machines.init.builders.macerator.MaceratorScreen;
@@ -37,6 +38,10 @@ public class Client {
 
     @SubscribeEvent
     public static void render(EntityRenderersEvent.RegisterRenderers event) {
+
+         event.registerBlockEntityRenderer(
+                                zMachines.FRAMEWORK.blockentity().get(),
+                                FrameworkRenderer::new);
 
     }
 
