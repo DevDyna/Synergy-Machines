@@ -2,6 +2,7 @@ package com.synergy.machines.init.builders;
 
 import com.mojang.serialization.MapCodec;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
@@ -17,6 +18,12 @@ public class MachineFrame extends DirectionalBlock {
                 .destroyTime(1.0f)
                 .sound(SoundType.METAL)
                 .mapColor(MapColor.METAL));
+
+        // mainly for rendering
+        registerDefaultState(
+                stateDefinition.any()
+                        .setValue(FACING, Direction.UP));
+
     }
 
     @Override

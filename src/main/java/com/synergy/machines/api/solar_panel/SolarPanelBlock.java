@@ -39,6 +39,13 @@ public abstract class SolarPanelBlock extends TickingBlock {
                 .destroyTime(1.0f)
                 .sound(SoundType.METAL)
                 .mapColor(MapColor.METAL));
+
+        registerDefaultState(
+                stateDefinition.any()
+                        .setValue(NORTH, false)
+                        .setValue(SOUTH, false)
+                        .setValue(EAST, false)
+                        .setValue(WEST, false));
     }
 
     @Override
