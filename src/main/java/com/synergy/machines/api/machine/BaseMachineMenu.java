@@ -185,20 +185,12 @@ public abstract class BaseMachineMenu extends BaseMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
 
-        // TODO maybe visual?
-        if (Config.MACHINE_SLOT_LOGGING.get())
-            LogUtils.getLogger()
-                    .info("##SLOT LOGGING## gui: " + index + (index - 36 <= 0 ? "" : " machine : " + (index - 36)));
+        var item = baseQuickMoveStack(player, index);
 
-        if (index < 0 || index >= this.slots.size())
+        if (item.isEmpty())
             return ItemStack.EMPTY;
 
         var slot = this.slots.get(index);
-
-        if (!slot.hasItem())
-            return ItemStack.EMPTY;
-
-        var item = slot.getItem();
 
         // upgrades -> inventory (no machine)
         if (index >= 0 && index <= 3)
@@ -248,6 +240,24 @@ public abstract class BaseMachineMenu extends BaseMenu {
 
         return ItemStack.EMPTY;
 
+    }
+
+    protected ItemStack baseQuickMoveStack(Player player, int index) {
+        // TODO maybe visual?
+        if (Config.MACHINE_SLOT_LOGGING.get())
+            LogUtils.getLogger()
+                    .info("##SLOT LOGGING## gui: " + index + (index - 36 <= 0 ? "" : " machine : " + (index - 36)));
+
+        if (index < 0 || index >= this.slots.size())
+            return ItemStack.EMPTY;
+
+        var slot = this.slots.get(index);
+
+        if (!slot.hasItem())
+            return ItemStack.EMPTY;
+
+        var item = slot.getItem();
+        return item;
     }
 
     public abstract SlotBuilder getSlots();
