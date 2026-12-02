@@ -41,7 +41,7 @@ public class RockCrusherMenu extends BaseMachineMenu {
     public SlotBuilder getSlots() {
         return SlotBuilder.of(blockEntity.getMachineSlots())
                 .set(RockCrusherBE.INPUT_SLOT - 4, ResourceType.INPUT)
-                .setAll(ResourceType.OUTPUT, Range.of(1, 9));
+                .setAll(ResourceType.OUTPUT, Range.of(1, 9+1));
             }
 
 }
