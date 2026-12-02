@@ -188,7 +188,7 @@ public abstract class BaseMachineMenu extends BaseMenu {
         // TODO maybe visual?
         if (Config.MACHINE_SLOT_LOGGING.get())
             LogUtils.getLogger()
-                    .info("gui: " + index + (index - 36 <= 0 ? "" : " machine : " + (index - 36)));
+                    .info("##SLOT LOGGING## gui: " + index + (index - 36 <= 0 ? "" : " machine : " + (index - 36)));
 
         if (index < 0 || index >= this.slots.size())
             return ItemStack.EMPTY;
