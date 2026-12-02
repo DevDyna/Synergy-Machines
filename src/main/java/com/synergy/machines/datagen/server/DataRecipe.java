@@ -158,6 +158,18 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(getHasName(zBlocks.MACHINE_FRAME.get()), has(zBlocks.MACHINE_FRAME.get()))
                                 .save(output);
 
+                shaped(RecipeCategory.REDSTONE, zMachines.FRAMEWORK.block().get())
+                                .pattern("SCS")
+                                .pattern("RMR")
+                                .pattern("SBS")
+                                .define('S', LibTags.Items.STEEL_GEAR)
+                                .define('R', LibItems.RESISTOR.get())
+                                .define('C', LibItems.CHIP.get())
+                                .define('B', LibItems.BLUE_BATTERY.get())
+                                .define('M', zBlocks.MACHINE_FRAME.get())
+                                .unlockedBy(getHasName(zBlocks.MACHINE_FRAME.get()), has(zBlocks.MACHINE_FRAME.get()))
+                                .save(output);
+
                 shaped(RecipeCategory.MISC, zBlocks.MACHINE_FRAME.get())
                                 .pattern(" C ")
                                 .pattern("FRF")
