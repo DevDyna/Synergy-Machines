@@ -9,6 +9,7 @@ import com.synergy.machines.api.machine.BaseMachineBlock;
 import com.synergy.machines.api.machine.BaseMachineMenu;
 import com.synergy.machines.api.machine.recipe.BaseMachineRecipeType;
 import com.synergy.machines.init.types.zMachines;
+import com.synergy.machines.init.types.zTags;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,7 +35,8 @@ public class FrameworkMenu extends BaseMachineMenu {
 
         addMachineInputSlot(blockEntity.getItemStorage(), FrameworkBE.INPUT_SLOT, 43, 8);
 
-        addMachineSlot(blockEntity.getItemStorage(), FrameworkBE.CATALYST_SLOT, 1, 43 + 20, 8);
+        addMachineSlot(s -> s.is(zTags.Items.ADDONS), blockEntity.getItemStorage(), FrameworkBE.ADDON_SLOT, 1,
+                43 + 27, 8);
 
         for (var slot : FrameworkBE.MACHINE_SLOTS)
             addMachineSlot(blockEntity.getItemStorage(), slot, 1,
@@ -45,6 +47,9 @@ public class FrameworkMenu extends BaseMachineMenu {
             addMachineOutputSlot(blockEntity.getItemStorage(), slot,
                     43 + (FrameworkBE.OUTPUT_SLOTS.indexOf(slot) * 27),
                     60);
+
+        // TODO animated machine slots?
+        // machine cards?
     }
 
     public int getGenProgress() {
@@ -70,11 +75,11 @@ public class FrameworkMenu extends BaseMachineMenu {
     public SlotBuilder getSlots() {
         return SlotBuilder.of(blockEntity.getMachineSlots())
                 .set(FrameworkBE.INPUT_SLOT - 4, ResourceType.INPUT)
-                .set(FrameworkBE.CATALYST_SLOT - 4, ResourceType.INPUT)
+                .set(FrameworkBE.ADDON_SLOT - 4, ResourceType.INPUT)
                 .setAll(ResourceType.BUFFER, Range.of(2, 6))
                 .setAll(ResourceType.OUTPUT, Range.of(7, 11));
     }
 
-    //TODO BUG : gui: 46 machine : 10 doesn't quickStackMove doesn't work
+    // TODO BUG : gui: 46 machine : 10 doesn't quickStackMove doesn't work
 
 }
