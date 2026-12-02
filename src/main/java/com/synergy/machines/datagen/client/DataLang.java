@@ -100,6 +100,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 addConfigTitle("debug", "Debug");
 
                 addConfigKey(Config.MACHINE_SLOT_LOGGING, "Enable slot logging on quick-move action");
+                addConfigKey(Config.MACHINE_SAFETY_CHECK, "Enable machine safety checker");
 
                 addConfigTitle("solar_panels", "Solar Panels");
 

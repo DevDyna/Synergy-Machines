@@ -31,6 +31,7 @@ public class Config {
         public static IntValue MACHINE_MAX_FE;
 
         public static BooleanValue MACHINE_SLOT_LOGGING;
+        public static BooleanValue MACHINE_SAFETY_CHECK;
 
         public static IntValue MACHINE_MAX_SPEED_UPGRADES_TYPE;
         public static IntValue MACHINE_MAX_ENERGY_EFFICIENCY_UPGRADES_TYPE;
@@ -128,6 +129,10 @@ public class Config {
                 MACHINE_SLOT_LOGGING = ConfigUtils.bool(BUILDER,
                                 "Enable slot logging on quick-move action",
                                 "shift_slot_logging", false);
+
+                MACHINE_SAFETY_CHECK = ConfigUtils.bool(BUILDER,
+                                "Enable machine safety checker to prevent to soft-lock your world",
+                                "ms_defender", true);
 
                 BUILDER.pop();
         }
