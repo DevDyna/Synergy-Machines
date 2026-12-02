@@ -23,7 +23,7 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
 
                 renderInputSlot(graphics, 43, 8, mouseX, mouseY);
 
-                renderExtraSlot(graphics, 43 + 20, 8, mouseX, mouseY);//TODO maybe i want to change pos of this slot
+                renderExtraSlot(graphics, 43 + 27, 8, mouseX, mouseY);//TODO maybe i want to change pos of this slot
 
                 // TODO IMP : i don't like at ALL!
                 renderStaticTexture(graphics,
