@@ -31,7 +31,7 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
                                 4 + 43, 31 - 4 - 2+1,
                                 7, 7);
 
-                if (!menu.getSlot(FrameworkBE.MACHINE_1).hasItem())
+                if (!menu.getSlot(FrameworkBE.MACHINE_SLOTS.get(0) + 40 - 3).hasItem())
                         renderStaticTexture(graphics,
                                         x.rl(MODULE_ID, "textures/gui/container/widgets/red_cross.png"),
                                         4 + 43, 31 - 4 - 2+1,
@@ -96,7 +96,7 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
 
         @Override
         public Size getContainerTitlePos() {
-                return Size.of(80, 0);
+                return Size.of(88, 0);
         }
 
         @Override
