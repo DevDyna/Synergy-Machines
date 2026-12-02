@@ -528,12 +528,6 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                                 .unlockedBy(input, items)
                                                 .save(c);
 
-                        if (machine == zMachines.ELECTRIC_FURNACE)
-                                ElectricFurnaceRecipeBuilder.of(registries)
-                                                .input(input)
-                                                .output(output)
-                                                .unlockedBy(input, items)
-                                                .save(c);
                 }
 
                 FrameStepRecipeBuilder.of(registries)
