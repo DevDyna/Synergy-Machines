@@ -14,7 +14,6 @@ import com.synergy.machines.init.builders.compressor.recipe.CompressorRecipeBuil
 import com.synergy.machines.init.builders.extractor.recipe.ExtractorRecipeBuilder;
 import com.synergy.machines.init.builders.framework.recipe.generator.FrameGenRecipeBuilder;
 import com.synergy.machines.init.builders.framework.recipe.step.FrameStepRecipeBuilder;
-import com.synergy.machines.init.builders.furnace.recipe.ElectricFurnaceRecipeBuilder;
 import com.synergy.machines.init.builders.macerator.recipe.MaceratorRecipeBuilder;
 import com.synergy.machines.init.builders.melter.recipe.MelterRecipeBuilder;
 import com.synergy.machines.init.builders.rock_crusher.recipe.RockCrusherRecipeBuilder;
@@ -44,15 +43,92 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
 
                 FrameGenRecipeBuilder.of(registries)
                                 .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.COBBLESTONE_GENERATOR_ADDON.get())
                                 .output(Items.COBBLESTONE)
                                 .unlockedBy()
                                 .save(output);
 
                 FrameGenRecipeBuilder.of(registries)
                                 .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
-                                .input(Items.MAGMA_BLOCK)
+                                .input(zItems.STONE_GENERATOR_ADDON.get())
                                 .output(Items.STONE)
                                 .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.DEEPSLATE_GENERATOR_ADDON.get())
+                                .output(Items.DEEPSLATE)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.NETHERRACK_GENERATOR_ADDON.get())
+                                .output(Items.NETHERRACK)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get())
+                                .output(Items.COBBLED_DEEPSLATE)
+                                .unlockedBy()
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zItems.COBBLESTONE_GENERATOR_ADDON.get())
+                                .pattern(" R ")
+                                .pattern("CSC")
+                                .pattern(" B ")
+                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('R', Items.COBBLESTONE)
+                                .define('B', LibItems.COPPER_COIL.get())
+                                .define('C', LibItems.CHIP.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zItems.STONE_GENERATOR_ADDON.get())
+                                .pattern(" R ")
+                                .pattern("CSC")
+                                .pattern(" B ")
+                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('R', Items.STONE)
+                                .define('B', LibItems.COPPER_COIL.get())
+                                .define('C', LibItems.CHIP.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zItems.NETHERRACK_GENERATOR_ADDON.get())
+                                .pattern(" R ")
+                                .pattern("CSC")
+                                .pattern(" B ")
+                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('R', Items.NETHERRACK)
+                                .define('B', LibItems.COPPER_COIL.get())
+                                .define('C', LibItems.CHIP.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zItems.DEEPSLATE_GENERATOR_ADDON.get())
+                                .pattern(" R ")
+                                .pattern("CSC")
+                                .pattern(" B ")
+                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('R', Items.DEEPSLATE)
+                                .define('B', LibItems.COPPER_COIL.get())
+                                .define('C', LibItems.CHIP.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get())
+                                .pattern(" R ")
+                                .pattern("CSC")
+                                .pattern(" B ")
+                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('R', Items.COBBLED_DEEPSLATE)
+                                .define('B', LibItems.COPPER_COIL.get())
+                                .define('C', LibItems.CHIP.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
                                 .save(output);
 
                 MaceratorRecipeBuilder.of(registries)
