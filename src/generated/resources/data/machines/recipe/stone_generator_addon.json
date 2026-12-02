@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": "#c:plates/advanced_alloy",
+    "B": "minecraft:stone",
+    "C": "cakesticklib:copper_coil",
+    "G": "cakesticklib:green_battery",
+    "P": "cakesticklib:chip"
+  },
+  "pattern": [
+    "AGA",
+    "PBP",
+    "ACA"
+  ],
+  "result": {
+    "id": "machines:stone_generator_addon"
+  }
+}

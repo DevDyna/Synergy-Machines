@@ -1,5 +1,9 @@
 {
   "type": "machines:framework_generator",
+  "catalyst": {
+    "count": 1,
+    "ingredient": "machines:cobblestone_generator_addon"
+  },
   "energy": 10,
   "left": {
     "amount": 1000,

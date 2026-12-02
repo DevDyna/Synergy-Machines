@@ -1,0 +1,9 @@
+{
+  "values": [
+    "machines:cobblestone_generator_addon",
+    "machines:stone_generator_addon",
+    "machines:cobbled_deepslate_generator_addon",
+    "machines:deepslate_generator_addon",
+    "machines:netherrack_generator_addon"
+  ]
+}

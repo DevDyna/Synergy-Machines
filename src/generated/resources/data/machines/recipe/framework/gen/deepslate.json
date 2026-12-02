@@ -1,0 +1,20 @@
+{
+  "type": "machines:framework_generator",
+  "catalyst": {
+    "count": 1,
+    "ingredient": "machines:deepslate_generator_addon"
+  },
+  "energy": 10,
+  "left": {
+    "amount": 1000,
+    "ingredient": "#c:water"
+  },
+  "result": {
+    "id": "minecraft:deepslate"
+  },
+  "right": {
+    "amount": 1000,
+    "ingredient": "#c:lava"
+  },
+  "ticks": 20
+}

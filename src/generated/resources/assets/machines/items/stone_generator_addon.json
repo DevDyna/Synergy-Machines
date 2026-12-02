@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "machines:item/stone_generator_addon"
+  }
+}

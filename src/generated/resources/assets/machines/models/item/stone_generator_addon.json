@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "machines:item/addon/base",
+    "layer1": "machines:item/addon/stone"
+  }
+}

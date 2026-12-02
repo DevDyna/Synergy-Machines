@@ -1,0 +1,20 @@
+{
+  "type": "machines:framework_generator",
+  "catalyst": {
+    "count": 1,
+    "ingredient": "machines:netherrack_generator_addon"
+  },
+  "energy": 10,
+  "left": {
+    "amount": 1000,
+    "ingredient": "#c:water"
+  },
+  "result": {
+    "id": "minecraft:netherrack"
+  },
+  "right": {
+    "amount": 1000,
+    "ingredient": "#c:lava"
+  },
+  "ticks": 20
+}
