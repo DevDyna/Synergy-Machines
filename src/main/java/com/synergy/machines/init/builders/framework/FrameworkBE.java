@@ -46,8 +46,11 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Fluid, SynchedClient {
 
+    public static final int TANK_LEFT = 0;
+    public static final int TANK_RIGHT = 1;
+
     public static final int INPUT_SLOT = 4;
-    public static final int CATALYST_SLOT = 5;
+    public static final int ADDON_SLOT = 5;
 
     public static final int MACHINE_1 = 6;
     public static final int MACHINE_2 = 7;
@@ -95,14 +98,14 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     @Override
     protected void saveAdditional(ValueOutput output) {
-        output.putInt("gen_progress", generator == null ? 0 : generator.value());
+        output.putInt("gen_progress", gen == null ? 0 : gen.value());
         super.saveAdditional(output);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
-        if (generator != null)
-            input.getInt("gen_progress").ifPresent(generator::setValue);
+        if (gen != null)
+            input.getInt("gen_progress").ifPresent(gen::setValue);
         super.loadAdditional(input);
     }
 
@@ -154,13 +157,13 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
                     case BaseMachineMenu.MAX_ENERGY_INDEX -> getMaxEnergy();
                     case BaseMachineMenu.RECIPE_ENERGY_USAGE -> getEnergyUsage();
 
-                    case 5 -> fluid.getFluidStorage().getAmountAsInt(0);
+                    case 5 -> fluid.getFluidStorage().getAmountAsInt(TANK_LEFT);
                     case 6 -> fluid.getTankCapacity();
-                    case 7 -> FluidUtils.getFluidToID(fluid.getAsStack(0));
+                    case 7 -> FluidUtils.getFluidToID(fluid.getAsStack(TANK_LEFT));
 
-                    case 8 -> fluid.getFluidStorage().getAmountAsInt(1);
+                    case 8 -> fluid.getFluidStorage().getAmountAsInt(TANK_RIGHT);
                     case 9 -> fluid.getTankCapacity();
-                    case 10 -> FluidUtils.getFluidToID(fluid.getAsStack(1));
+                    case 10 -> FluidUtils.getFluidToID(fluid.getAsStack(TANK_RIGHT));
 
                     case FrameworkMenu.MAX_GEN_PROGRESS_INDEX -> getGen() == null ? 0 : getGen().max();
                     case FrameworkMenu.GEN_PROGRESS_INDEX -> getGen() == null ? 0 : getGen().value();
@@ -180,8 +183,8 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         return getStackInSlot(INPUT_SLOT);
     }
 
-    public ItemStack getCatalyst() {
-        return getStackInSlot(CATALYST_SLOT);
+    public ItemStack getAddonSlot() {
+        return getStackInSlot(ADDON_SLOT);
     }
 
     @Override
@@ -202,11 +205,9 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     }
 
-    private Ticker generator = null;
+    private Ticker gen = null;
 
     public Ticker getGen() {
-        return generator;
-    }
 
     private int processGen() {
 
@@ -248,6 +249,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
         return recipe.getEnergy();
 
+        return gen;
     }
 
     private record MultiMachineRecipe(int ticks, int fe, int consume, ItemStackTemplate result) {

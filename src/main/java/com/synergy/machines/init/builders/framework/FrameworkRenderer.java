@@ -52,13 +52,13 @@ public class FrameworkRenderer<BE extends FrameworkBE> implements BlockEntityRen
 
         if (storage != null) {
 
-            var item = storage.getResource(FrameworkBE.CATALYST_SLOT).toStack();
+            var item = storage.getResource(FrameworkBE.ADDON_SLOT).toStack();
 
             if (!item.isEmpty()) {
                 if (!(item.getItem() instanceof BlockItem))
                     item = x.item(zBlocks.MACHINE_FRAME.get());
 
-                blockmodels.update(state.frame[FrameworkBE.CATALYST_SLOT - 3],
+                blockmodels.update(state.frame[FrameworkBE.ADDON_SLOT - 3],
                         ((BlockItem) item.getItem()).getBlock().defaultBlockState(),
                         BlockDisplayContext.create());
             }
