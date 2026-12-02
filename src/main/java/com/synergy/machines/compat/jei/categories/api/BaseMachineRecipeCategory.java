@@ -22,24 +22,26 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public abstract class BaseMachineRecipeCategory<R extends BaseMachineRecipeType<?>> extends BaseRecipeCategory<R> {
-
+    @Deprecated
     protected IDrawableAnimated arrow;
 
     public BaseMachineRecipeCategory(IGuiHelper h) {
         super(h);
-        // TODO API : move to api
-        this.arrow = helper
-                .drawableBuilder(getArrowSprite(),
-                        0, 0, getArrowSize().getX(), getArrowSize().getY())
-                .setTextureSize(getArrowSize().getX(), getArrowSize().getY())
-                .buildAnimated(getArrowSpeed(),
-                        IDrawableAnimated.StartDirection.LEFT, false);
+        
+        // this.arrow = helper
+        // .drawableBuilder(getArrowSprite(),
+        // 0, 0, getArrowSize().getX(), getArrowSize().getY())
+        // .setTextureSize(getArrowSize().getX(), getArrowSize().getY())
+        // .buildAnimated(getArrowSpeed(),
+        // IDrawableAnimated.StartDirection.LEFT, false);
     }
 
+    @Deprecated
     public Identifier getArrowSprite() {
         return x.mcLoc("textures/gui/sprites/container/furnace/burn_progress.png");
     }
 
+    @Deprecated
     public Size getArrowSize() {
         return Size.of(24, 16);
     }
@@ -47,6 +49,7 @@ public abstract class BaseMachineRecipeCategory<R extends BaseMachineRecipeType<
     /**
      * ticks based
      */
+    @Deprecated
     public int getArrowSpeed() {
         return 60;
     }
@@ -72,9 +75,11 @@ public abstract class BaseMachineRecipeCategory<R extends BaseMachineRecipeType<
     public void draw(R recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX,
             double mouseY) {
         super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
-        arrow.draw(guiGraphics, getRecipeArrowXY().getX(), getRecipeArrowXY().getY());
+        // arrow.draw(guiGraphics, getRecipeArrowXY().getX(),
+        // getRecipeArrowXY().getY());
     }
 
+    @Deprecated
     public Size getRecipeArrowXY() {
         return Size.of(29, 22);
     }
