@@ -13,7 +13,9 @@ import com.synergy.machines.init.types.zTags;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class FrameworkMenu extends BaseMachineMenu {
@@ -76,10 +78,36 @@ public class FrameworkMenu extends BaseMachineMenu {
         return SlotBuilder.of(blockEntity.getMachineSlots())
                 .set(FrameworkBE.INPUT_SLOT - 4, ResourceType.INPUT)
                 .set(FrameworkBE.ADDON_SLOT - 4, ResourceType.INPUT)
-                .setAll(ResourceType.BUFFER, Range.of(2, 6))
-                .setAll(ResourceType.OUTPUT, Range.of(7, 11));
+                .setAll(ResourceType.BUFFER, Range.of(2, 6 + 1))
+                .setAll(ResourceType.OUTPUT, Range.of(7, 11 + 1));
     }
 
-    // TODO BUG : gui: 46 machine : 10 doesn't quickStackMove doesn't work
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+
+        var item = baseQuickMoveStack(player, index);
+
+        if (item.isEmpty())
+            return ItemStack.EMPTY;
+
+        var slot = this.slots.get(index);
+
+        var addon = FrameworkBE.ADDON_SLOT + 36;
+
+        // player inv -> <?>
+        if (index >= 4 && index <= 39) {
+            var copy = item.copy();
+
+            // player -> addon slot
+
+            if (moveItemStackTo(item, addon, addon + 1, true)) {
+                slot.onTake(player, item);
+                return copy;
+            }
+
+        }
+
+        return super.quickMoveStack(player, index);
+    }
 
 }
