@@ -24,7 +24,11 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 zFluids.zFluidTypes.getEntries()
                                 .forEach(f -> addFluid(f.get(), named(f).replace(" Type", "")));
                 zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
+                zItems.zItem.getEntries().forEach(i -> addItem(i, named(i)));
+                zItems.zAddons.getEntries().forEach(i -> addItem(i, named(i)));
                 zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, named(b)));
+
+
 
                 Material.getAllMachineTypes().forEach(m -> {
                         addBlock(m.block(), named(m.block()));
