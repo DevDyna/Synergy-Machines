@@ -208,6 +208,8 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     private Ticker gen = null;
 
     public Ticker getGen() {
+        return gen;
+    }
 
     private int processGen() {
 
@@ -222,7 +224,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             return 0;
 
         var stream = getRecipeStream(level, zRecipeTypes.FRAMEWORK_GENERATOR,
-                dualwithItem.of(getAsStack(0), getAsStack(1), getCatalyst()));
+                dualwithItem.of(getAsStack(0), getAsStack(1), getAddonSlot()));
 
         if (stream == null)
             return 0;
@@ -239,17 +241,16 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         if (!checkSlot(getInput(), recipe.getOutput().create()))
             return 0;
 
-        if (generator == null)
-            generator = Ticker.of(calculateMaxProgress(recipe.getTime()));
+        if (gen == null)
+            gen = Ticker.of(calculateMaxProgress(recipe.getTime()));
 
-        if (generator.commit()) {
+        if (gen.commit()) {
             updateResource(ItemResource.of(recipe.getOutput()), INPUT_SLOT, recipe.getOutput().count(), false);
-            generator = null;
+            gen = null;
         }
 
         return recipe.getEnergy();
 
-        return gen;
     }
 
     private record MultiMachineRecipe(int ticks, int fe, int consume, ItemStackTemplate result) {
@@ -284,12 +285,12 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     @Override
     public boolean init() {
 
-        var gen = processGen();
+        var genFE = processGen();
 
-        if (gen == 0)
-            generator = null;
+        if (genFE == 0)
+            gen = null;
 
-        var fe = gen + Config.Framework.BASE_FE_COST.get();
+        var fe = genFE + Config.Framework.BASE_FE_COST.get();
 
         if (getInput().isEmpty())
             return cancel();
