@@ -76,60 +76,11 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy()
                                 .save(output);
 
-                shaped(RecipeCategory.REDSTONE, zItems.COBBLESTONE_GENERATOR_ADDON.get())
-                                .pattern(" R ")
-                                .pattern("CSC")
-                                .pattern(" B ")
-                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
-                                .define('R', Items.COBBLESTONE)
-                                .define('B', LibItems.COPPER_COIL.get())
-                                .define('C', LibItems.CHIP.get())
-                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
-                                .save(output);
-
-                shaped(RecipeCategory.REDSTONE, zItems.STONE_GENERATOR_ADDON.get())
-                                .pattern(" R ")
-                                .pattern("CSC")
-                                .pattern(" B ")
-                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
-                                .define('R', Items.STONE)
-                                .define('B', LibItems.COPPER_COIL.get())
-                                .define('C', LibItems.CHIP.get())
-                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
-                                .save(output);
-
-                shaped(RecipeCategory.REDSTONE, zItems.NETHERRACK_GENERATOR_ADDON.get())
-                                .pattern(" R ")
-                                .pattern("CSC")
-                                .pattern(" B ")
-                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
-                                .define('R', Items.NETHERRACK)
-                                .define('B', LibItems.COPPER_COIL.get())
-                                .define('C', LibItems.CHIP.get())
-                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
-                                .save(output);
-
-                shaped(RecipeCategory.REDSTONE, zItems.DEEPSLATE_GENERATOR_ADDON.get())
-                                .pattern(" R ")
-                                .pattern("CSC")
-                                .pattern(" B ")
-                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
-                                .define('R', Items.DEEPSLATE)
-                                .define('B', LibItems.COPPER_COIL.get())
-                                .define('C', LibItems.CHIP.get())
-                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
-                                .save(output);
-
-                shaped(RecipeCategory.REDSTONE, zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get())
-                                .pattern(" R ")
-                                .pattern("CSC")
-                                .pattern(" B ")
-                                .define('S', LibTags.Items.ADVANCED_ALLOY_PLATE)
-                                .define('R', Items.COBBLED_DEEPSLATE)
-                                .define('B', LibItems.COPPER_COIL.get())
-                                .define('C', LibItems.CHIP.get())
-                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE), has(LibTags.Items.ADVANCED_ALLOY_PLATE))
-                                .save(output);
+                addonRecipe(zItems.NETHERRACK_GENERATOR_ADDON.get(), Items.NETHERRACK);
+                addonRecipe(zItems.COBBLESTONE_GENERATOR_ADDON.get(), Items.COBBLESTONE);
+                addonRecipe(zItems.STONE_GENERATOR_ADDON.get(), Items.STONE);
+                addonRecipe(zItems.DEEPSLATE_GENERATOR_ADDON.get(), Items.DEEPSLATE);
+                addonRecipe(zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get(), Items.COBBLED_DEEPSLATE);
 
                 MaceratorRecipeBuilder.of(registries)
                                 .input(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS)
@@ -859,6 +810,21 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(item9, items)
                                 .save(output, overrideID("recycle/" + x.name(fluid) + "/9"));
 
+        }
+
+        private void addonRecipe(ItemLike addon, ItemLike item) {
+                shaped(RecipeCategory.REDSTONE, addon)
+                                .pattern("AGA")
+                                .pattern("PBP")
+                                .pattern("ACA")
+                                .define('A', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('B', item)
+                                .define('C', LibItems.COPPER_COIL.get())
+                                .define('P', LibItems.CHIP.get())
+                                .define('G', LibItems.GREEN_BATTERY.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE),
+                                                has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
         }
 
 }
