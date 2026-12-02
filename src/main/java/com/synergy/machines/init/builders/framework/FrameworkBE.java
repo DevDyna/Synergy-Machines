@@ -123,6 +123,8 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     public void onContentsChanged(int i, ItemStack c) {
         cancel();
         update();
+        if (fe != 0)
+            fe = 0;
         super.onContentsChanged(i, c);
     }
 
@@ -214,20 +216,20 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     private int processGen() {
 
         if (getFluidStorage() == null)
-            return 0;
+            return resetGen();
 
         for (var t = 0; t < getFluidStorage().size(); t++)
             if (getFluidStorage().getResource(t).isEmpty())
-                return 0;
+                return resetGen();
 
         if (getItemStorage() == null)
-            return 0;
+            return resetGen();
 
         var stream = getRecipeStream(level, zRecipeTypes.FRAMEWORK_GENERATOR,
                 dualwithItem.of(getAsStack(0), getAsStack(1), getAddonSlot()));
 
         if (stream == null)
-            return 0;
+            return resetGen();
 
         // prioritize recipes with catalysts != null
         var r = stream
@@ -237,15 +239,19 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
                 .findFirst();
 
         if (r.isEmpty())
-            return 0;
+            return resetGen();
 
         var recipe = r.get().value();
 
         if (!checkSlot(getInput(), recipe.getOutput().create()))
-            return 0;
+
+            return resetGen();
 
         if (gen == null)
             gen = Ticker.of(calculateMaxProgress(recipe.getTime()));
+
+        if (!calculateAndConsumeFE(recipe.getEnergy()+Config.Framework.BASE_FE_COST.get(), true))
+            return resetGen();
 
         if (gen.commit()) {
             updateResource(ItemResource.of(recipe.getOutput()), INPUT_SLOT, recipe.getOutput().count(), false);
@@ -256,44 +262,16 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
     }
 
-    private record MultiMachineRecipe(int ticks, int fe, int consume, ItemStackTemplate result) {
+    private int resetGen() {
+        if (gen != null)
+            gen = null;
+        return 0;
     }
 
-    private MultiMachineRecipe getMultiRecipe(ItemStack input, ItemStack machine) {
-
-        var framework = getRecipes(level, zMachines.FRAMEWORK,
-                new ItemInput.dual(input, machine));
-
-        var smelting = ElectricFurnaceBE.getSmeltingRecipes(level, input);
-
-        if (!framework.isEmpty())
-            return new MultiMachineRecipe(
-                    framework.get().value().getTime(), framework.get().value().getEnergy(),
-                    framework.get().value().getInput().count(), framework.get().value().getOutput());
-
-        if (machine.is(zMachines.ELECTRIC_FURNACE.item().get())
-                && !Config.Framework.DISABLE_VANILLA.get())
-            if (!smelting.isEmpty())
-                return new MultiMachineRecipe(
-                        ElectricFurnaceBE.getCalculatedDelay(smelting.get().value().cookingTime(),
-                                Config.Framework.DISABLE_VANILLA_TICK_REDUCER.get(),
-                                Config.Framework.VANILLA_MIN_TICK_DELAY.get(),
-                                Config.Framework.VANILLA_PERCENTUAGE_TICK_DELAY.get()),
-                        Config.Framework.VANILLA_FE_COST.get(), 1,
-                        ((SingleItemRecipeMixin) smelting.get().value()).getResult());
-
-        return null;
-    }
+    private int fe = 0;
 
     @Override
     public boolean init() {
-
-        var genFE = processGen();
-
-        if (genFE == 0)
-            gen = null;
-
-        var fe = genFE + Config.Framework.BASE_FE_COST.get();
 
         if (getInput().isEmpty())
             return cancel();
@@ -329,7 +307,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
 
         enableProgress();
 
-        if (!calculateAndConsumeFE(fe))
+        if (!calculateAndConsumeFE(fe, true))
             return cancel();
 
         update(true);
@@ -337,6 +315,14 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         setMaxProgress(calculateMaxProgress(tick));
 
         return true;
+    }
+
+    @Override
+    public void tickBoth() {
+        fe = Config.Framework.BASE_FE_COST.get();
+        var consumed = processGen();
+        super.tickServer();
+        setEnergyUsed(calculateFEUsage(fe+consumed));
     }
 
     @Override
@@ -397,13 +383,37 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
     }
 
     @Override
-    public void tickBoth() {
-        super.tickServer();
-    }
-
-    @Override
     public void tickServer() {
 
+    }
+
+    private record MultiMachineRecipe(int ticks, int fe, int consume, ItemStackTemplate result) {
+    }
+
+    private MultiMachineRecipe getMultiRecipe(ItemStack input, ItemStack machine) {
+
+        var framework = getRecipes(level, zMachines.FRAMEWORK,
+                new ItemInput.dual(input, machine));
+
+        var smelting = ElectricFurnaceBE.getSmeltingRecipes(level, input);
+
+        if (!framework.isEmpty())
+            return new MultiMachineRecipe(
+                    framework.get().value().getTime(), framework.get().value().getEnergy(),
+                    framework.get().value().getInput().count(), framework.get().value().getOutput());
+
+        if (machine.is(zMachines.ELECTRIC_FURNACE.item().get())
+                && !Config.Framework.DISABLE_VANILLA.get())
+            if (!smelting.isEmpty())
+                return new MultiMachineRecipe(
+                        ElectricFurnaceBE.getCalculatedDelay(smelting.get().value().cookingTime(),
+                                Config.Framework.DISABLE_VANILLA_TICK_REDUCER.get(),
+                                Config.Framework.VANILLA_MIN_TICK_DELAY.get(),
+                                Config.Framework.VANILLA_PERCENTUAGE_TICK_DELAY.get()),
+                        Config.Framework.VANILLA_FE_COST.get(), 1,
+                        ((SingleItemRecipeMixin) smelting.get().value()).getResult());
+
+        return null;
     }
 
 }
