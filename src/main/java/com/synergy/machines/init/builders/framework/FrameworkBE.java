@@ -236,6 +236,9 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
                         a.value().getCatalyst() != null && !a.value().getCatalyst().ingredient().isEmpty()))
                 .findFirst();
 
+        if (r.isEmpty())
+            return 0;
+
         var recipe = r.get().value();
 
         if (!checkSlot(getInput(), recipe.getOutput().create()))
