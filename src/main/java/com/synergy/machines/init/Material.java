@@ -14,6 +14,7 @@ import com.synergy.machines.init.types.*;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.neoforged.bus.api.IEventBus;
@@ -32,7 +33,10 @@ public class Material {
                 zCreativeTab.register(bus);
         }
 
-        
+        public static List<Item> getAllAddons() {
+                return zItems.zAddons.getEntries().stream().map(DeferredHolder::get).map(Item::asItem).toList();
+        }
+
         public static List<MachineType<?, ?, ?, ?>> getAllMachineTypes() {
 
                 List<MachineType<?, ?, ?, ?>> types = new ArrayList<>();
@@ -49,14 +53,12 @@ public class Material {
                 return types;
         }
 
-        
         public static Block[] getBlocks() {
                 return getAllMachineTypes().stream().map(MachineType::block).map(DeferredHolder::get)
                                 .toArray(Block[]::new);
         }
 
-
-          /**
+        /**
          * Create a simple blockitem
          */
         public static DeferredHolder<Block, Block> registerItemBlock(String id,

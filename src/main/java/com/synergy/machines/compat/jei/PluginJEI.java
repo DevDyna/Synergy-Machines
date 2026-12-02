@@ -3,9 +3,11 @@ package com.synergy.machines.compat.jei;
 import static com.synergy.machines.Main.MODULE_ID;
 
 import java.util.List;
+
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.*;
 import com.synergy.machines.compat.jei.categories.*;
+import com.synergy.machines.init.Material;
 import com.synergy.machines.init.builders.alloy_smelter.AlloySmelterScreen;
 import com.synergy.machines.init.builders.caster.CasterScreen;
 import com.synergy.machines.init.builders.compressor.CompressorScreen;
@@ -126,6 +128,12 @@ public class PluginJEI implements IModPlugin {
                                 MelterCategory.TYPE);
                 r.addRecipeClickArea(RockCrusherScreen.class, 75, 35, 22, 15,
                                 RockCrusherCategory.TYPE);
+
+        }
+
+        @Override
+        public void registerIngredientAliases(IIngredientAliasRegistration r) {
+                Material.getAllAddons().forEach(i -> r.addAlias(i, MODULE_ID + ".jei.alias.addon.framework"));
 
         }
 

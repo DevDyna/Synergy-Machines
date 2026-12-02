@@ -159,6 +159,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 add(MODULE_ID + ".gui.progress.eta", "ETA : %s");
 
+                add(MODULE_ID+".jei.alias.addon.framework", "Framework Upgrades");
+
         }
 
         @Deprecated
