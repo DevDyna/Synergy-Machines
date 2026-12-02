@@ -40,12 +40,20 @@ public abstract class BaseUpgradableBE extends BaseStorageBE implements UpgradeI
      * return {@code true} when succed
      */
     public boolean calculateAndConsumeFE(int min) {
+        return calculateAndConsumeFE(min, false);
+    }
+
+    /**
+     * return {@code true} when succed
+     */
+    public boolean calculateAndConsumeFE(int min, boolean async) {
 
         var fe = calculateFEUsage(min);
 
-        setEnergyUsed(fe);
+        if (!async)
+            setEnergyUsed(fe);
 
-        if (getEnergyStorage().getAmountAsInt() >= fe && !isRecipeCancelled())
+        if (getEnergyStorage().getAmountAsInt() >= fe && (async ? true : !isRecipeCancelled()))
             try (var tx = Transaction.openRoot()) {
                 getEnergyStorage().extract(fe, tx);
                 tx.commit();
@@ -58,7 +66,7 @@ public abstract class BaseUpgradableBE extends BaseStorageBE implements UpgradeI
     public boolean tryAddUpgrade(ItemStack item) {
 
         // if (level.isClientSide())
-        //     return false;
+        // return false;
 
         var upgrade = item.copy();
         upgrade.setCount(1);
