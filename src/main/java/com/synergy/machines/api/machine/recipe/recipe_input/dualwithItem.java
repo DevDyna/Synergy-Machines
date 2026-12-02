@@ -10,9 +10,9 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-//TODO move to api
 
-//TODO API : FluidResources and ItemResources as input params
+
+@Deprecated
 public record dualwithItem(FluidStack left, FluidStack right, ItemStack item) implements TypeInputHandler {
 
     public static dualwithItem of(FluidStack l, FluidStack r, ItemStack b) {

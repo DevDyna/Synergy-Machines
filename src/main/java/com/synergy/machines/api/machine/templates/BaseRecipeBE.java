@@ -195,8 +195,14 @@ public abstract class BaseRecipeBE extends BaseEnergyBE implements TickerDelay, 
 
     protected void ejection() {
 
+
+        
     }
 
+    
+    
+
+    //TODO deprecated
     private static RecipeManager getManager(Level l){
         return (l == null || l.getServer() == null)
                 ? null

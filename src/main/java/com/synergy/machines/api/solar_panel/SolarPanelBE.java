@@ -54,7 +54,8 @@ public abstract class SolarPanelBE extends BlockEntity implements EnergyProvider
 
     public abstract boolean checkDay();
 
-    @Override //TODO maybe useless
+    @Override 
+    @Deprecated
     public ContainerData getContainerData() {
         return new SimpleContainerData(0);
     }

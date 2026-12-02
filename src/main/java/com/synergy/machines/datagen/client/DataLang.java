@@ -156,7 +156,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
         }
 
-        // TODO API : move to api
+        @Deprecated
         private <T extends ModConfigSpec.ConfigValue<?>> void addConfigKey(int deep, T key, String display) {
                 this.addConfigEntry((String) key.getPath().get(deep), display);
         }

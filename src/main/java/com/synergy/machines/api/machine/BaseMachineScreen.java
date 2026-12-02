@@ -186,6 +186,8 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
 
         }
 
+        
+
         // TODO API : invert default value and condition on renderToolTips to be !false
         @Override
         public boolean hideStatsWhenHoldUpgrade() {
