@@ -73,6 +73,25 @@ public class DataModel extends ModelProvider {
                 itemModels.itemModelOutput.accept(zMachines.FRAMEWORK.block().get().asItem(),
                                 ItemModelUtils.plainModel(x.rl(MODULE_ID, "block/framework")));
 
+                zItems.zAddons.getEntries().stream()
+                                .forEach(i -> itemModels.itemModelOutput.accept(i.get(),
+                                                ItemModelUtils.plainModel(
+                                                                ModelTemplates.TWO_LAYERED_ITEM.create(i.get(),
+                                                                                new TextureMapping().put(
+                                                                                                TextureSlot.LAYER0,
+                                                                                                x.material(MODULE_ID,
+                                                                                                                "item/addon/base"))
+                                                                                                .put(TextureSlot.LAYER1,
+                                                                                                                x.material(
+                                                                                                                                x.rl(x.mod(i),
+                                                                                                                                                x.name(i)
+                                                                                                                                                                .replace("_generator_addon",
+                                                                                                                                                                                ""))
+                                                                                                                                                .withPrefix("item/addon/"))),
+                                                                                itemModels.modelOutput))
+
+                                ));
+
         }
 
         public void createMachineFrame(BlockModelGenerators b, Block block) {
