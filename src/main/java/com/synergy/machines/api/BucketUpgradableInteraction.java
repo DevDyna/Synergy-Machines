@@ -1,6 +1,7 @@
 package com.synergy.machines.api;
 
-import com.devdyna.cakesticklib.api.aspect.logic.BucketInteraction;
+
+import com.devdyna.cakesticklib.api.attachments.block.BucketInteraction;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;

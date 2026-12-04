@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "machines:item/cobbled_deepslate_generator_addon"
+  }
+}

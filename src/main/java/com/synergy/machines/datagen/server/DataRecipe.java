@@ -7,10 +7,13 @@ import com.devdyna.cakesticklib.api.datagen.RecipeGenerators;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.devdyna.cakesticklib.setup.registry.*;
+import com.synergy.machines.api.MachineType;
 import com.synergy.machines.init.builders.alloy_smelter.recipe.AlloySmelterRecipeBuilder;
 import com.synergy.machines.init.builders.caster.recipe.CasterRecipeBuilder;
 import com.synergy.machines.init.builders.compressor.recipe.CompressorRecipeBuilder;
 import com.synergy.machines.init.builders.extractor.recipe.ExtractorRecipeBuilder;
+import com.synergy.machines.init.builders.framework.recipe.generator.FrameGenRecipeBuilder;
+import com.synergy.machines.init.builders.framework.recipe.step.FrameStepRecipeBuilder;
 import com.synergy.machines.init.builders.macerator.recipe.MaceratorRecipeBuilder;
 import com.synergy.machines.init.builders.melter.recipe.MelterRecipeBuilder;
 import com.synergy.machines.init.builders.rock_crusher.recipe.RockCrusherRecipeBuilder;
@@ -37,6 +40,47 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
 
         @Override
         protected void buildRecipes() {
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.COBBLESTONE_GENERATOR_ADDON.get())
+                                .output(Items.COBBLESTONE)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.STONE_GENERATOR_ADDON.get())
+                                .output(Items.STONE)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.DEEPSLATE_GENERATOR_ADDON.get())
+                                .output(Items.DEEPSLATE)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.NETHERRACK_GENERATOR_ADDON.get())
+                                .output(Items.NETHERRACK)
+                                .unlockedBy()
+                                .save(output);
+
+                FrameGenRecipeBuilder.of(registries)
+                                .fluids(Tags.Fluids.WATER, Tags.Fluids.LAVA)
+                                .input(zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get())
+                                .output(Items.COBBLED_DEEPSLATE)
+                                .unlockedBy()
+                                .save(output);
+
+                addonRecipe(zItems.NETHERRACK_GENERATOR_ADDON.get(), Items.NETHERRACK);
+                addonRecipe(zItems.COBBLESTONE_GENERATOR_ADDON.get(), Items.COBBLESTONE);
+                addonRecipe(zItems.STONE_GENERATOR_ADDON.get(), Items.STONE);
+                addonRecipe(zItems.DEEPSLATE_GENERATOR_ADDON.get(), Items.DEEPSLATE);
+                addonRecipe(zItems.COBBLED_DEEPSLATE_GENERATOR_ADDON.get(), Items.COBBLED_DEEPSLATE);
 
                 MaceratorRecipeBuilder.of(registries)
                                 .input(Tags.Items.SANDSTONE_UNCOLORED_BLOCKS)
@@ -134,6 +178,18 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .pattern("RMR")
                                 .pattern(" B ")
                                 .define('F', Items.FURNACE)
+                                .define('R', LibItems.RESISTOR.get())
+                                .define('C', LibItems.CHIP.get())
+                                .define('B', LibItems.BLUE_BATTERY.get())
+                                .define('M', zBlocks.MACHINE_FRAME.get())
+                                .unlockedBy(getHasName(zBlocks.MACHINE_FRAME.get()), has(zBlocks.MACHINE_FRAME.get()))
+                                .save(output);
+
+                shaped(RecipeCategory.REDSTONE, zMachines.FRAMEWORK.block().get())
+                                .pattern("SCS")
+                                .pattern("RMR")
+                                .pattern("SBS")
+                                .define('S', LibTags.Items.STEEL_GEAR)
                                 .define('R', LibItems.RESISTOR.get())
                                 .define('C', LibItems.CHIP.get())
                                 .define('B', LibItems.BLUE_BATTERY.get())
@@ -460,6 +516,11 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 null,
                                 null);
 
+                factoryRecipe(output, zMachines.MACERATOR, Items.COBBLESTONE, Items.GRAVEL, false);
+                factoryRecipe(output, zMachines.MACERATOR, Items.STONE, Items.COBBLESTONE, false);
+                factoryRecipe(output, zMachines.MACERATOR, Items.GRAVEL, Items.SAND, false);
+                factoryRecipe(output, zMachines.MACERATOR, Items.DEEPSLATE, Items.COBBLED_DEEPSLATE, false);
+
         }
 
         public static final class RecipeRunner extends RecipeProvider.Runner {
@@ -493,6 +554,46 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
         @Override
         public HolderLookup.Provider getProvider() {
                 return registries;
+        }
+
+        @SuppressWarnings("unused")
+        private void factoryRecipe(RecipeOutput c, MachineType<?, ?, ?, ?> machine, TagKey<Item> input,
+                        ItemLike output, boolean onlyFrame) {
+                if (!onlyFrame) {
+                        if (machine == zMachines.MACERATOR)
+                                MaceratorRecipeBuilder.of(registries)
+                                                .input(input)
+                                                .output(output)
+                                                .unlockedBy(input, items)
+                                                .save(c);
+
+                }
+
+                FrameStepRecipeBuilder.of(registries)
+                                .input(input)
+                                .machine(machine)
+                                .output(output)
+                                .unlockedBy(input, items)
+                                .save(c);
+        }
+
+        private void factoryRecipe(RecipeOutput c, MachineType<?, ?, ?, ?> machine, ItemLike input,
+                        ItemLike output, boolean onlyFrame) {
+                if (!onlyFrame) {
+                        if (machine == zMachines.MACERATOR)
+                                MaceratorRecipeBuilder.of(registries)
+                                                .input(input)
+                                                .output(output)
+                                                .unlockedBy(input)
+                                                .save(c);
+                }
+
+                FrameStepRecipeBuilder.of(registries)
+                                .input(input)
+                                .machine(machine)
+                                .output(output)
+                                .unlockedBy(input)
+                                .save(c);
         }
 
         private void oreProcessing(ItemLike raw, ItemLike dust, ItemLike ingot, ItemLike nugget, ItemLike block,
@@ -709,6 +810,21 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                                 .unlockedBy(item9, items)
                                 .save(output, overrideID("recycle/" + x.name(fluid) + "/9"));
 
+        }
+
+        private void addonRecipe(ItemLike addon, ItemLike item) {
+                shaped(RecipeCategory.REDSTONE, addon)
+                                .pattern("AGA")
+                                .pattern("PBP")
+                                .pattern("ACA")
+                                .define('A', LibTags.Items.ADVANCED_ALLOY_PLATE)
+                                .define('B', item)
+                                .define('C', LibItems.COPPER_COIL.get())
+                                .define('P', LibItems.CHIP.get())
+                                .define('G', LibItems.GREEN_BATTERY.get())
+                                .unlockedBy(getHasName(LibTags.Items.ADVANCED_ALLOY_PLATE),
+                                                has(LibTags.Items.ADVANCED_ALLOY_PLATE))
+                                .save(output);
         }
 
 }

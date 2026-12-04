@@ -1,21 +1,28 @@
 package com.synergy.machines.init.builders.alloy_smelter.recipe;
 
 import java.util.LinkedHashMap;
-
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.api.machine.*;
 import com.synergy.machines.api.machine.recipe.BaseMachineRecipeBuilder;
 import com.synergy.machines.api.machine.recipe.BaseMachineRecipeType;
 import com.synergy.machines.init.types.zMachines;
 import com.devdyna.cakesticklib.api.recipe.recipeBuilder.*;
+import com.devdyna.cakesticklib.api.utils.x;
+
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 public class AlloySmelterRecipeBuilder extends BaseMachineRecipeBuilder<AlloySmelterRecipeBuilder>
-        implements ItemAttach.Input.DoubleItemCounted<AlloySmelterRecipeBuilder> {
+        implements ItemAttach.Input.DoubleItemCounted<AlloySmelterRecipeBuilder>,
+        ItemAttach.Output.SimpleOutputItem<AlloySmelterRecipeBuilder> {
+
+    private SizedIngredient right;
+    private SizedIngredient left;
+    private ItemStackTemplate output;
 
     private AlloySmelterRecipeBuilder(HolderLookup.Provider p) {
         super(p);
@@ -28,7 +35,7 @@ public class AlloySmelterRecipeBuilder extends BaseMachineRecipeBuilder<AlloySme
 
     @Override
     public Recipe<?> createRecipe() {
-        return new AlloySmelterRecipeType(ticks, energy, input, extra_input, output);
+        return new AlloySmelterRecipeType(ticks, energy, right, left, output);
     }
 
     @Override
@@ -42,10 +49,21 @@ public class AlloySmelterRecipeBuilder extends BaseMachineRecipeBuilder<AlloySme
     }
 
     @Override
-    public AlloySmelterRecipeBuilder inputs(SizedIngredient right, SizedIngredient left) {
-        this.input = right;
-        this.extra_input = left;
+    public AlloySmelterRecipeBuilder output(ItemStackTemplate output) {
+        this.output = output;
         return getBuilder();
+    }
+
+    @Override
+    public AlloySmelterRecipeBuilder inputs(SizedIngredient right, SizedIngredient left) {
+        this.right = right;
+        this.left = left;
+        return getBuilder();
+    }
+
+    @Override
+    public String defineID() {
+        return x.name(output) + "_from_" + x.name(right) + x.name(left);
     }
 
 }

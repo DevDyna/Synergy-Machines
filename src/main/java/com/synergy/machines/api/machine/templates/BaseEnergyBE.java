@@ -2,7 +2,7 @@ package com.synergy.machines.api.machine.templates;
 
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.machines.Config;
 

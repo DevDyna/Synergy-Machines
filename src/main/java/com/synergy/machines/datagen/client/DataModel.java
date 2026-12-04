@@ -25,6 +25,7 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
 public class DataModel extends ModelProvider {
@@ -67,6 +68,30 @@ public class DataModel extends ModelProvider {
 
                 createMachineFrame(blockModels, zBlocks.MACHINE_FRAME.get());
 
+                createFrameworkBlock(blockModels, zMachines.FRAMEWORK, x.rl(MODULE_ID, "block/framework"));
+
+                itemModels.itemModelOutput.accept(zMachines.FRAMEWORK.block().get().asItem(),
+                                ItemModelUtils.plainModel(x.rl(MODULE_ID, "block/framework")));
+
+                zItems.zAddons.getEntries().stream()
+                                .forEach(i -> itemModels.itemModelOutput.accept(i.get(),
+                                                ItemModelUtils.plainModel(
+                                                                ModelTemplates.TWO_LAYERED_ITEM.create(i.get(),
+                                                                                new TextureMapping().put(
+                                                                                                TextureSlot.LAYER0,
+                                                                                                x.material(MODULE_ID,
+                                                                                                                "item/addon/base"))
+                                                                                                .put(TextureSlot.LAYER1,
+                                                                                                                x.material(
+                                                                                                                                x.rl(x.mod(i),
+                                                                                                                                                x.name(i)
+                                                                                                                                                                .replace("_generator_addon",
+                                                                                                                                                                                ""))
+                                                                                                                                                .withPrefix("item/addon/"))),
+                                                                                itemModels.modelOutput))
+
+                                ));
+
         }
 
         public void createMachineFrame(BlockModelGenerators b, Block block) {
@@ -93,6 +118,30 @@ public class DataModel extends ModelProvider {
                                                                                 .select(Direction.WEST,
                                                                                                 model.with(BlockModelGenerators.X_ROT_90)
                                                                                                                 .with(BlockModelGenerators.Y_ROT_270))));
+
+        }
+
+        private void createFrameworkBlock(BlockModelGenerators b, MachineType<?, ?, ?, ?> machine,
+                        Identifier rl) {
+                var block = machine.block().get();
+
+                var model = BlockModelGenerators.plainVariant(rl);
+
+                b.blockStateOutput.accept(
+                                MultiVariantGenerator.dispatch(block)
+                                                .with(
+                                                                PropertyDispatch.initial(
+                                                                                MachineFrame.FACING)
+                                                                                .select(Direction.UP, model)
+                                                                                .select(Direction.DOWN, model.with(
+                                                                                                BlockModelGenerators.Y_ROT_90))
+                                                                                .select(Direction.NORTH, model)
+                                                                                .select(Direction.SOUTH, model.with(
+                                                                                                BlockModelGenerators.Y_ROT_180))
+                                                                                .select(Direction.EAST, model.with(
+                                                                                                BlockModelGenerators.Y_ROT_90))
+                                                                                .select(Direction.WEST, model.with(
+                                                                                                BlockModelGenerators.Y_ROT_270))));
 
         }
 

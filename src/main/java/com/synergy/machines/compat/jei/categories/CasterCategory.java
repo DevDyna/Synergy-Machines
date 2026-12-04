@@ -3,7 +3,6 @@ package com.synergy.machines.compat.jei.categories;
 import com.devdyna.cakesticklib.CakeStickLib;
 import com.devdyna.cakesticklib.api.compat.jei.JEIFluidTankHelper;
 import com.devdyna.cakesticklib.api.primitive.Size;
-import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.compat.jei.categories.api.BaseMachineRecipeCategory;
@@ -11,12 +10,9 @@ import com.synergy.machines.init.builders.caster.recipe.CasterRecipeType;
 import com.synergy.machines.init.types.zMachines;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.drawable.IDrawableAnimated;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.crafting.Recipe;
@@ -28,12 +24,6 @@ public class CasterCategory extends BaseMachineRecipeCategory<CasterRecipeType> 
 
         public CasterCategory(IGuiHelper h) {
                 super(h);
-                this.arrow = helper
-                                .drawableBuilder(x.rl("minecraft",
-                                                "textures/gui/sprites/container/furnace/burn_progress.png"),
-                                                0, 0, 24, 16)
-                                .setTextureSize(24, 16).buildAnimated(60,
-                                                IDrawableAnimated.StartDirection.LEFT, false);
         }
 
         public static final IRecipeType<RecipeHolder<CasterRecipeType>> TYPE = IRecipeType
@@ -47,9 +37,9 @@ public class CasterCategory extends BaseMachineRecipeCategory<CasterRecipeType> 
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, CasterRecipeType recipe, IFocusGroup focuses) {
 
-                if (recipe.getInputItem() != null && !x.getItemStacksFromIngredient(recipe.getInputItem()).isEmpty()) {
+                if (recipe.getMold() != null && !x.getItemStacksFromIngredient(recipe.getMold()).isEmpty()) {
                         var item = builder.addInputSlot(2 + 21, 5)
-                                        .addItemStacks(x.getItemStacksFromIngredient(recipe.getInputItem()));
+                                        .addItemStacks(x.getItemStacksFromIngredient(recipe.getMold()));
 
                         if (!recipe.consumeCatalyst())
                                 item.addRichTooltipCallback(
@@ -57,29 +47,23 @@ public class CasterCategory extends BaseMachineRecipeCategory<CasterRecipeType> 
                                                                 CakeStickLib.MODULE_ID + ".ui.dont_consume")));
                 }
 
-                builder.addOutputSlot(81 + 21, 5).add(recipe.getOutputItem());
+                builder.addOutputSlot(81 + 21, 5).add(recipe.getOutput());
 
                 JEIFluidTankHelper.of()
-                                .fluid(recipe.getFluidInput())
+                                .fluid(recipe.getFluid())
                                 .offset(3, 21)
                                 .build((x, y) -> builder.addInputSlot(x, y));
 
         }
 
         @Override
-        public void draw(CasterRecipeType recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics,
-                        double mouseX,
-                        double mouseY) {
-                super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
+        public Size tickPos(CasterRecipeType recipe) {
+                return Size.of(24 + 21, -2);
+        }
 
-                arrow.draw(guiGraphics, 29 + 21, 6);
-
-                guiGraphics.text(font,
-                                Component.literal(
-                                                recipe.getTime() + " ticks"),
-                                24 + 21, -2,
-                                ClientUtils.defaultToolTipColor.getRGB(), false);
-
+        @Override
+        public Size getRecipeArrowXY() {
+                return Size.of(29 + 21, 6);
         }
 
         @Override

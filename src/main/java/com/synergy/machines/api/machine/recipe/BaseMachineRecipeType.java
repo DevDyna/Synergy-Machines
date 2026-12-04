@@ -1,11 +1,9 @@
 package com.synergy.machines.api.machine.recipe;
 
 import java.util.ArrayList;
-import java.util.Optional;
+import java.util.List;
 
-import javax.annotation.Nullable;
-
-import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput;
+import com.devdyna.cakesticklib.api.recipe.recipeType.BaseRecipeType;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.api.machine.*;
@@ -14,41 +12,18 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.PlacementInfo;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeBookCategory;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Recipe<T> {
+public abstract class BaseMachineRecipeType<T extends RecipeInput> extends BaseRecipeType<T> {
 
-    public int ticks;
-    public int energy;
-    public SizedIngredient input;
-    public SizedIngredient optional_input;
-    public ItemStackTemplate output;
-    @Deprecated
-    public ItemStackTemplate optional_output;
-
-    public @Nullable ChanceOutput.Item optional_output_item;
-    // public SizedIngredient extra_input;
-    @Deprecated
-    public float chance;
-    public boolean consumeCatalyst;
-    public SizedFluidIngredient fluid_input;
-    public SizedFluidIngredient optional_fluid_input;
-    public FluidStackTemplate fluid_output;
-
-    public boolean consumeCatalyst() {
-        return consumeCatalyst;
-    }
+    protected int ticks;
+    protected int energy;
 
     public int getEnergy() {
         return energy;
@@ -58,119 +33,130 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
         return ticks;
     }
 
-    public SizedIngredient getInputItem() {
-        return input;
-    }
+    public abstract List<SizedIngredient> getMachineItems();
 
-    public ItemStackTemplate getOutputItem() {
-        return output;
-    }
+    public abstract List<SizedFluidIngredient> getMachineFluids();
 
-    public @Nullable ChanceOutput.Item getSecondaryOutputItem() {
-        return optional_output_item;
-    }
+    public abstract List<ItemStack> getRecipeItemsInput(T recipe);
 
-    public SizedIngredient getCatalystItem() {
-        return optional_input;
-    }
+    public abstract List<FluidStack> getRecipeFluidsInput(T recipe);
 
-    public FluidStackTemplate getFluidOutput() {
-        return fluid_output;
-    }
+    public abstract List<ItemStackTemplate> getRecipeItemsOutput();
 
-    public SizedFluidIngredient getFluidInput() {
-        return fluid_input;
-    }
-
-    public SizedFluidIngredient getOptionalFluidInput() {
-        return optional_fluid_input;
-    }
-
-    /**
-     * 0.00 -> 1.00
-     */
-    @Deprecated
-    public float getSecondaryItemChance() {
-        return chance;
-    }
-
-    // public boolean hasCatalyst(T r) {
-    // return false;
-    // }
-
-    public boolean hasSecondaryOutput() {
-        return ChanceOutput.Item.valid(optional_output_item);
-    }
+    public abstract List<FluidStackTemplate> getRecipeFluidsOutput();
 
     @Deprecated
     public NonNullList<Ingredient> getIngredients() {
         var list = new ArrayList<Ingredient>();
-        if (getInputItem() != null)
-            list.add(getInputItem().ingredient());
-        if (getCatalystItem() != null)
-            list.add(getCatalystItem().ingredient());
+        if (getMachineItems() != null)
+            getMachineItems().stream().map(SizedIngredient::ingredient).forEach(list::add);
         return NonNullList.copyOf(list);
     }
 
-    public ItemStack getRecipeInput(T recipe) {
-        return null;
+    public boolean restrictOrder() {
+        return false;
     }
 
-    public ItemStack getRecipeInput2(T recipe) {
-        return null;
-    };
+    @Override
+    public boolean matches(T r, Level level) {
 
-    public SizedFluidIngredient getRecipeFluidInput(T recipe) {
-        return null;
-    };
+        var itemStored = getMachineItems();
+        var itemRecipe = getRecipeItemsInput(r);
 
-    public SizedFluidIngredient getRecipeFluidInput2(T recipe) {
-        return null;
-    };
+        if (!itemRecipe.isEmpty()) {
 
-    public boolean matches(T r, Level l) {
+            if (itemStored.isEmpty())
+                return false;
 
-        // primary item is present
-        if (getRecipeInput(r) != null && getInputItem() != null)
-            if (!x.getItemStacksFromIngredient(getInputItem()).isEmpty()) {
+            if (restrictOrder()) {
 
-                // primary item dont match
-                if (!getInputItem().test(getRecipeInput(r)))
+                if (itemRecipe.size() < itemStored.size())
                     return false;
 
-                // primary count dont match
-                if (getInputItem().count() > getRecipeInput(r).getCount())
-                    return false;
+                for (var i = 0; i < itemStored.size(); i++)
+                    if (!itemStored.get(i).test(itemRecipe.get(i)))
+                        return false;
+
+            } else {
+
+                var copy = new ArrayList<Integer>(
+                        getRecipeItemsInput(r).stream().map(ItemStack::getCount).toList());
+
+                for (var slot : getMachineItems()) {
+
+                    var required = slot.count();
+
+                    for (var i = 0; i < getRecipeItemsInput(r).size(); i++) {
+
+                        if (required <= 0)
+                            break;
+
+                        if (copy.get(i) <= 0)
+                            continue;
+
+                        if (!slot.ingredient().test(getRecipeItemsInput(r).get(i)))
+                            continue;
+
+                        var extracted = Math.min(required, copy.get(i));
+
+                        required -= extracted;
+                        copy.set(i, copy.get(i) - extracted);
+                    }
+
+                    if (required > 0)
+                        return false;
+                }
             }
+        }
 
-        // primary fluid is present
-        if (getFluidInput() != null && getRecipeFluidInput(r) != null)
-            if (!x.getFluidStacksFromIngredient(getFluidInput()).isEmpty())
-                if (!x.getFluidStacksFromIngredient(getRecipeFluidInput(r))
-                        .stream()
-                        .anyMatch(i -> getFluidInput().test(i)))
+        var fluidRecipe = getRecipeFluidsInput(r);
+        var fluidStored = getMachineFluids();
+
+        if (!fluidRecipe.isEmpty()) {
+
+            if (fluidStored.isEmpty())
+                return false;
+
+            if (restrictOrder()) {
+
+                if (fluidRecipe.size() < fluidStored.size())
                     return false;
 
-        // secondary fluid is present
-        if (getOptionalFluidInput() != null && getRecipeFluidInput2(r) != null)
-            if (!x.getFluidStacksFromIngredient(getOptionalFluidInput()).isEmpty())
-                if (!x.getFluidStacksFromIngredient(getRecipeFluidInput2(r))
-                        .stream()
-                        .anyMatch(i -> getOptionalFluidInput().test(i)))
-                    return false;
+                for (int i = 0; i < fluidStored.size(); i++)
+                    if (!fluidStored.get(i).test(fluidRecipe.get(i)))
+                        return false;
 
-        // secondary item input is present
-        if (getCatalystItem() != null && getRecipeInput2(r) != null)
-            if (!x.getItemStacksFromIngredient(getCatalystItem()).isEmpty()) {
+            } else {
 
-                // secondary item input dont match
-                if (getCatalystItem().count() > getRecipeInput2(r).getCount())
-                    return false;
+                var copy = new ArrayList<Integer>(
+                        fluidRecipe.stream().map(FluidStack::getAmount).toList());
 
-                // secondary item input dont match
-                if (!getCatalystItem().test(getRecipeInput2(r)))
-                    return false;
+                for (var tank : fluidStored) {
+
+                    var required = tank.amount();
+
+                    for (var i = 0; i < fluidRecipe.size(); i++) {
+
+                        if (required <= 0)
+                            break;
+
+                        if (copy.get(i) <= 0)
+                            continue;
+
+                        if (!tank.ingredient().test(fluidRecipe.get(i)))
+                            continue;
+
+                        var extracted = Math.min(required, copy.get(i));
+
+                        required -= extracted;
+                        copy.set(i, copy.get(i) - extracted);
+                    }
+
+                    if (required > 0)
+                        return false;
+                }
             }
+        }
 
         return true;
     }
@@ -178,22 +164,12 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
     @Deprecated
     @Override
     public ItemStack assemble(T input) {
-        return getOutputItem().create().copy();
+        return x.item(getMachine().item().get());
     }
 
     @Override
-    public boolean showNotification() {
-        return true;
-    }
-
-    @Override
-    public String group() {
-        return getMachine().id();
-    }
-
-    @Override
-    public PlacementInfo placementInfo() {
-        return PlacementInfo.create(x.itemIngredient(getMachine().item().get()));
+    public ItemLike getToastIcon() {
+        return getMachine().item().get();
     }
 
     @Override
@@ -203,12 +179,9 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
 
     public abstract MachineType<? extends BaseMachineBlock, ? extends BaseMachineBE, ? extends BaseMachineMenu, ? extends BaseMachineRecipeType<T>> getMachine();
 
+    @Override
     public RecipeType<? extends Recipe<T>> getType() {
         return getMachine().recipe().getType();
-    }
-
-    public ItemStack getToastSymbol() {
-        return new ItemStack(getMachine().block().get());
     }
 
     @Override
@@ -216,24 +189,9 @@ public abstract class BaseMachineRecipeType<T extends RecipeInput> implements Re
         return getMachine().recipe().getSerializer();
     }
 
-    @Deprecated
-    public static Optional<FluidStack> optionalCodec(FluidStack f) {
-        return Optional.ofNullable(f);
-    }
-
-    @Deprecated
-    public static Optional<FluidStackTemplate> optionalCodec(FluidStackTemplate f) {
-        return Optional.ofNullable(f);
-    }
-
-    @Deprecated
-    public static Optional<ItemStackTemplate> optionalCodec(ItemStackTemplate i) {
-        return Optional.ofNullable(i);
-    }
-
-    @Deprecated
-    public static Optional<Ingredient> optionalCodec(Ingredient i) {
-        return Optional.ofNullable(i);
+    @Override
+    public String group() {
+        return getMachine().id();
     }
 
 }

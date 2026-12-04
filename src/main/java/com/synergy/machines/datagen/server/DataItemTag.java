@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.init.Material;
 import com.synergy.machines.init.types.zBlocks;
+import com.synergy.machines.init.types.zItems;
 import com.synergy.machines.init.types.zTags;
 
 import net.minecraft.core.HolderLookup;
@@ -37,6 +38,8 @@ public class DataItemTag extends ItemTagsProvider {
                 tag(zTags.Items.SOLAR_PANELS)
                                 .add(zBlocks.LUNAR_PANEL.get().asItem(),
                                                 zBlocks.SOLAR_PANEL.get().asItem());
+
+                zItems.zAddons.getEntries().forEach(i -> tag(zTags.Items.ADDONS).add(i.get()));
 
         }
 

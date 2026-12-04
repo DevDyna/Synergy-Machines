@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "machines:block/framework",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "machines:block/framework",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "machines:block/framework"
+    },
+    "facing=south": {
+      "model": "machines:block/framework",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "machines:block/framework"
+    },
+    "facing=west": {
+      "model": "machines:block/framework",
+      "y": 270
+    }
+  }
+}

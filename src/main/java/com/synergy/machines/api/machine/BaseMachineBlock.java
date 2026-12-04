@@ -3,9 +3,11 @@ package com.synergy.machines.api.machine;
 import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.CakeStickLib;
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.blockentity.Tickable;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeInstallable;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.ModifierUtils;
+import com.mojang.logging.LogUtils;
+import com.synergy.machines.Config;
 import com.synergy.machines.init.builders.MachineFrame;
 
 import net.minecraft.core.BlockPos;
@@ -137,7 +139,25 @@ public abstract class BaseMachineBlock extends MachineFrame implements EntityBlo
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s,
             BlockEntityType<T> ty) {
-        return Tickable::compute;
+
+        if (!Config.MACHINE_SAFETY_CHECK.get())
+            return Tickable::compute;
+        else
+            return (level, pos, state, t) -> {
+                try {
+                    Tickable.compute(level, pos, state, t);
+                } catch (Exception e) {
+                    try {
+                        LogUtils.getLogger().info(
+                                "##MACHINE SAFETY CHECKER FIRED## : " + e.getMessage() + " at " + pos.toShortString());
+                        LogUtils.getLogger().info(
+                                "StackTrace: " + e.getStackTrace());
+                        level.destroyBlock(pos, true);
+                    } catch (Exception f) {
+
+                    }
+                }
+            };
     }
 
 }

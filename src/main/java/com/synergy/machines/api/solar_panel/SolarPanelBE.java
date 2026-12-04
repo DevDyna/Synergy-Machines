@@ -3,15 +3,12 @@ package com.synergy.machines.api.solar_panel;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.devdyna.cakesticklib.api.aspect.logic.EnergyProvider;
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.machines.Config;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +39,8 @@ public abstract class SolarPanelBE extends BlockEntity implements EnergyProvider
         }
 
         if (canExtract()) {
-            providePowerAdjacent(level, getBlockPos(), cache, getFERate());
+            providePowerAdjacent(level, getBlockPos(), cache, getFERate(),
+                    (b, d) -> (b.isEmpty() || d == Direction.UP));
         }
     }
 
@@ -53,11 +51,6 @@ public abstract class SolarPanelBE extends BlockEntity implements EnergyProvider
     }
 
     public abstract boolean checkDay();
-
-    @Override //TODO maybe useless
-    public ContainerData getContainerData() {
-        return new SimpleContainerData(getMaxEnergy());
-    }
 
     @Override
     public EnergyHandler getEnergyStorage() {

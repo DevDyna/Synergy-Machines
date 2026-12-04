@@ -1,5 +1,6 @@
 package com.synergy.machines.init.builders.rock_crusher;
 
+import com.devdyna.cakesticklib.api.primitive.Range;
 import com.devdyna.cakesticklib.api.utils.SlotBuilder;
 import com.devdyna.cakesticklib.api.utils.SlotBuilder.ResourceType;
 import com.synergy.machines.api.MachineType;
@@ -40,7 +41,7 @@ public class RockCrusherMenu extends BaseMachineMenu {
     public SlotBuilder getSlots() {
         return SlotBuilder.of(blockEntity.getMachineSlots())
                 .set(RockCrusherBE.INPUT_SLOT - 4, ResourceType.INPUT)
-                .setAll(ResourceType.OUTPUT, 1, 2, 3, 4, 5, 6, 7, 8, 9);
-    }
+                .setAll(ResourceType.OUTPUT, Range.of(1, 9+1));
+            }
 
 }
