@@ -40,7 +40,7 @@ public abstract class SolarPanelBE extends BlockEntity implements EnergyProvider
 
         if (canExtract()) {
             providePowerAdjacent(level, getBlockPos(), cache, getFERate(),
-                    (b, d) -> (b.isPresent() && d != Direction.UP)); // TODO IMP : check if work correctly
+                    (b, d) -> (b.isEmpty() || d == Direction.UP));
         }
     }
 
