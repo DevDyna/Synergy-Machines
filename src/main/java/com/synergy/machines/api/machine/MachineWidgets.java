@@ -4,10 +4,10 @@ import static com.synergy.machines.Main.MODULE_ID;
 
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
 import com.devdyna.cakesticklib.api.primitive.Pos;
 import com.devdyna.cakesticklib.api.utils.ClientUtils;
 import com.devdyna.cakesticklib.api.utils.StringUtil;
+import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.x;
 
 import net.minecraft.client.Minecraft;

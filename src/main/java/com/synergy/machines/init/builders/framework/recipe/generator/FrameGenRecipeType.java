@@ -3,13 +3,13 @@ package com.synergy.machines.init.builders.framework.recipe.generator;
 import java.util.List;
 import java.util.Optional;
 
+import com.devdyna.cakesticklib.api.recipe.recipeInput.MixedInput;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.synergy.machines.api.MachineType;
 import com.synergy.machines.api.machine.*;
 import com.synergy.machines.api.machine.recipe.BaseMachineRecipeType;
-import com.synergy.machines.api.machine.recipe.recipe_input.dualwithItem;
 import com.synergy.machines.init.types.zMachines;
 import com.synergy.machines.init.types.zRecipeTypes;
 
@@ -30,7 +30,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public class FrameGenRecipeType extends BaseMachineRecipeType<dualwithItem> {
+public class FrameGenRecipeType extends BaseMachineRecipeType<MixedInput.DualFluidWithItem> {
 
     private SizedFluidIngredient left;
     private SizedFluidIngredient right;
@@ -53,13 +53,13 @@ public class FrameGenRecipeType extends BaseMachineRecipeType<dualwithItem> {
     }
 
     @Override
-    public MachineType<? extends BaseMachineBlock, ? extends BaseMachineBE, ? extends BaseMachineMenu, ? extends BaseMachineRecipeType<dualwithItem>> getMachine() {
+    public MachineType<? extends BaseMachineBlock, ? extends BaseMachineBE, ? extends BaseMachineMenu, ? extends BaseMachineRecipeType<MixedInput.DualFluidWithItem>> getMachine() {
         return null;
     }
 
     @Deprecated
     @Override
-    public ItemStack assemble(dualwithItem input) {
+    public ItemStack assemble(MixedInput.DualFluidWithItem input) {
         return output.create();
     }
 
@@ -80,12 +80,12 @@ public class FrameGenRecipeType extends BaseMachineRecipeType<dualwithItem> {
     }
 
     @Override
-    public RecipeType<? extends Recipe<dualwithItem>> getType() {
+    public RecipeType<? extends Recipe<MixedInput.DualFluidWithItem>> getType() {
         return zRecipeTypes.FRAMEWORK_GENERATOR.getType();
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<dualwithItem>> getSerializer() {
+    public RecipeSerializer<? extends Recipe<MixedInput.DualFluidWithItem>> getSerializer() {
         return zRecipeTypes.FRAMEWORK_GENERATOR.getSerializer();
     }
 
@@ -116,12 +116,12 @@ public class FrameGenRecipeType extends BaseMachineRecipeType<dualwithItem> {
     }
 
     @Override
-    public List<ItemStack> getRecipeItemsInput(dualwithItem recipe) {
+    public List<ItemStack> getRecipeItemsInput(MixedInput.DualFluidWithItem recipe) {
         return getCatalyst() == null ? List.of() : List.of(recipe.item());
     }
 
     @Override
-    public List<FluidStack> getRecipeFluidsInput(dualwithItem recipe) {
+    public List<FluidStack> getRecipeFluidsInput(MixedInput.DualFluidWithItem recipe) {
         return List.of(recipe.left(), recipe.right());
     }
 

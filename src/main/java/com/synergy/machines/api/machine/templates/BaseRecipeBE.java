@@ -6,8 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
-import com.devdyna.cakesticklib.api.aspect.logic.TickerDelay;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeType.BaseRecipeType;
 import com.synergy.machines.api.MachineType;

@@ -7,17 +7,17 @@ import java.util.Objects;
 
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
-import com.devdyna.cakesticklib.api.aspect.logic.SynchedClient;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
+
 import com.devdyna.cakesticklib.api.primitive.Ticker;
 import com.devdyna.cakesticklib.api.recipe.recipeInput.ItemInput;
+import com.devdyna.cakesticklib.api.recipe.recipeInput.MixedInput;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
 import com.devdyna.cakesticklib.setup.mixin.SingleItemRecipeMixin;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.machines.Config;
 import com.synergy.machines.api.machine.BaseMachineBE;
 import com.synergy.machines.api.machine.BaseMachineMenu;
-import com.synergy.machines.api.machine.recipe.recipe_input.dualwithItem;
 import com.synergy.machines.init.builders.furnace.ElectricFurnaceBE;
 import com.synergy.machines.init.types.zMachines;
 import com.synergy.machines.init.types.zRecipeTypes;
@@ -226,7 +226,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
             return resetGen();
 
         var stream = getRecipeStream(level, zRecipeTypes.FRAMEWORK_GENERATOR,
-                dualwithItem.of(getAsStack(0), getAsStack(1), getAddonSlot()));
+                MixedInput.DualFluidWithItem.of(getAsStack(0), getAsStack(1), getAddonSlot()));
 
         if (stream == null)
             return resetGen();
@@ -250,7 +250,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         if (gen == null)
             gen = Ticker.of(calculateMaxProgress(recipe.getTime()));
 
-        if (!calculateAndConsumeFE(recipe.getEnergy()+Config.Framework.BASE_FE_COST.get(), true))
+        if (!calculateAndConsumeFE(recipe.getEnergy() + Config.Framework.BASE_FE_COST.get(), true))
             return resetGen();
 
         if (gen.commit()) {
@@ -322,7 +322,7 @@ public class FrameworkBE extends BaseMachineBE implements ResourceRestricted.Flu
         fe = Config.Framework.BASE_FE_COST.get();
         var consumed = processGen();
         super.tickServer();
-        setEnergyUsed(calculateFEUsage(fe+consumed));
+        setEnergyUsed(calculateFEUsage(fe + consumed));
     }
 
     @Override

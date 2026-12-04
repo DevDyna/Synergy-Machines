@@ -3,7 +3,8 @@ package com.synergy.machines.init.builders.rock_crusher;
 import java.util.List;
 import javax.annotation.Nullable;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ResourceRestricted;
+
 import com.devdyna.cakesticklib.api.recipe.recipeOutput.ChanceOutput;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 import com.synergy.machines.api.machine.BaseMachineBE;

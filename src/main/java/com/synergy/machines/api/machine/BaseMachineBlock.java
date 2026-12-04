@@ -3,7 +3,7 @@ package com.synergy.machines.api.machine;
 import javax.annotation.Nullable;
 
 import com.devdyna.cakesticklib.CakeStickLib;
-import com.devdyna.cakesticklib.api.aspect.logic.Tickable;
+import com.devdyna.cakesticklib.api.attachments.blockentity.Tickable;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeInstallable;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.ModifierUtils;
 import com.mojang.logging.LogUtils;

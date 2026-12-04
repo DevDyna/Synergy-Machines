@@ -3,13 +3,13 @@ package com.synergy.machines.datagen.client;
 import static com.synergy.machines.Main.MODULE_ID;
 
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.Config;
 import com.synergy.machines.init.Material;
 import com.synergy.machines.init.types.*;
 
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
 public class DataLang extends LanguageProvider implements LangGenerators {
@@ -22,23 +22,21 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         protected void addTranslations() {
 
                 zFluids.zFluidTypes.getEntries()
-                                .forEach(f -> addFluid(f.get(), named(f).replace(" Type", "")));
-                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zItem.getEntries().forEach(i -> addItem(i, named(i)));
-                zItems.zAddons.getEntries().forEach(i -> addItem(i, named(i)));
-                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, named(b)));
-
-
+                                .forEach(f -> addFluid(f.get(), x.display(f).replace(" Type", "")));
+                zItems.zBucketItems.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zItem.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zItems.zAddons.getEntries().forEach(i -> addItem(i, x.display(i)));
+                zBlocks.zBlockFluids.getEntries().forEach(b -> addBlock(b, x.display(b)));
 
                 Material.getAllMachineTypes().forEach(m -> {
-                        addBlock(m.block(), named(m.block()));
-                        add(MODULE_ID + ".jei." + m.id(), named(m.item()) + " Recipes");
+                        addBlock(m.block(), x.display(m.block()));
+                        add(MODULE_ID + ".jei." + m.id(), x.display(m.item()) + " Recipes");
                 });
 
                 add(MODULE_ID + ".jei." + zMachines.FRAMEWORK.id() + ".step",
-                                named(zMachines.FRAMEWORK.item()) + " Process Recipes");
+                                x.display(zMachines.FRAMEWORK.item()) + " Process Recipes");
                 add(MODULE_ID + ".jei." + zMachines.FRAMEWORK.id() + ".gen",
-                                named(zMachines.FRAMEWORK.item()) + " Generator Recipes");
+                                x.display(zMachines.FRAMEWORK.item()) + " Generator Recipes");
 
                 addBlock(zBlocks.SOLAR_PANEL, "Solar Panel");
                 addBlock(zBlocks.LUNAR_PANEL, "Lunar Panel");
@@ -159,13 +157,8 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 add(MODULE_ID + ".gui.progress.eta", "ETA : %s");
 
-                add(MODULE_ID+".jei.alias.addon.framework", "Framework Upgrades");
+                add(MODULE_ID + ".jei.alias.addon.framework", "Framework Upgrades");
 
-        }
-
-        @Deprecated
-        private <T extends ModConfigSpec.ConfigValue<?>> void addConfigKey(int deep, T key, String display) {
-                this.addConfigEntry((String) key.getPath().get(deep), display);
         }
 
 }

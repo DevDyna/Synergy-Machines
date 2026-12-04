@@ -175,23 +175,10 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
 
                 if (!DEBUG) {
                         this.extractTooltip(graphics, mouseX, mouseY);
-                        renderToolTips(graphics, mouseX, mouseY, true);
+                        renderToolTips(graphics, mouseX, mouseY);
 
-                        // TODO API : fluid and energy colors are inverted!
-
-                        //TODO API : holding stats doesn't show when hovering an item
-                
-                        //TODO API : add to the holding stats a title "Preview" and when capped [max 4]
                 }
 
-        }
-
-        
-
-        // TODO API : invert default value and condition on renderToolTips to be !false
-        @Override
-        public boolean hideStatsWhenHoldUpgrade() {
-                return true;
         }
 
         @Override

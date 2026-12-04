@@ -3,7 +3,7 @@ package com.synergy.machines.api.machine.templates;
 import java.util.Arrays;
 import java.util.List;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeComponents.UpgradeType;
 import com.devdyna.cakesticklib.api.upgrades.UpgradeInstallable;
 import com.devdyna.cakesticklib.api.upgrades.modifiers.DirectionalModifier;

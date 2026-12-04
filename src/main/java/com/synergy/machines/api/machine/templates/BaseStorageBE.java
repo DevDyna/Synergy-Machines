@@ -1,6 +1,6 @@
 package com.synergy.machines.api.machine.templates;
 
-import com.devdyna.cakesticklib.api.aspect.logic.*;
+import com.devdyna.cakesticklib.api.attachments.blockentity.*;
 import com.devdyna.cakesticklib.setup.registry.LibHandlers;
 
 import net.minecraft.core.BlockPos;

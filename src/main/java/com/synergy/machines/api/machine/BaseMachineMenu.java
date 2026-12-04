@@ -1,6 +1,6 @@
 package com.synergy.machines.api.machine;
 
-import com.devdyna.cakesticklib.api.aspect.logic.ResourceRestricted;
+import com.devdyna.cakesticklib.api.attachments.blockentity.ResourceRestricted;
 import com.devdyna.cakesticklib.api.gui.BaseMenu;
 import com.devdyna.cakesticklib.api.utils.FluidUtils;
 import com.devdyna.cakesticklib.api.utils.SlotBuilder;
