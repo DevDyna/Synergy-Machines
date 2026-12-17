@@ -8,11 +8,16 @@ import java.util.function.Consumer;
 
 import com.devdyna.cakesticklib.CakeStickLib;
 import com.devdyna.cakesticklib.api.datagen.AdvancementGenerator;
+import com.devdyna.cakesticklib.api.datagen.AdvancementsUtils;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.init.types.zBlocks;
+import com.synergy.machines.init.types.zItems;
 import com.synergy.machines.init.types.zMachines;
+import com.synergy.machines.init.types.zTags;
 
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.AdvancementType;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementProvider;
@@ -79,6 +84,22 @@ public class DataAdvancement extends AdvancementProvider {
                         simpleTask(machine_frame_root,
                                         zMachines.ROCK_CRUSHER.block().get(),
                                         MODULE_ID + ":setup/", c);
+
+                        var framework = simpleTask(machine_frame_root,
+                                        zMachines.FRAMEWORK.block().get(),
+                                        MODULE_ID + ":setup/", c);
+
+                        // TODO API : simpleTask with tag icon
+
+                        AdvancementsUtils.getExistingParent(framework,
+                                        zItems.COBBLESTONE_GENERATOR_ADDON.get(),
+                                        MODULE_ID,
+                                        "framework_addons", AdvancementType.CHALLENGE,
+                                        true, true, false)
+                                        .addCriterion("craft_framework_addons",
+                                                        has(p, zTags.Items.ADDONS))
+                                        .requirements(AdvancementRequirements.allOf(List.of("craft_framework_addons")))
+                                        .save(c, MODULE_ID + ":setup/framework/addons");
 
                 }
 

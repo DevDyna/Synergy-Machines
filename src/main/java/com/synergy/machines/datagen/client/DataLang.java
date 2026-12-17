@@ -62,6 +62,10 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                 advKey(zMachines.ELECTRIC_MELTER.id(), "High temperatures",
                                 "Craft an electric melter");
                 advKey(zMachines.ROCK_CRUSHER.id(), "Rock 'n' Roll", "Craft a rock crusher");
+                
+                advKey(zMachines.FRAMEWORK.id(), "Complexity framed", "Craft a framework");
+
+                advKey("framework_addons", "Let's mod it , Again!", "Obtain some framework addons");
 
                 advKey("solar_panel", "Eco Green Energy for you", "Craft a solar panel");
                 advKey("lunar_panel", "Light up on night", "Craft a lunar panel");
