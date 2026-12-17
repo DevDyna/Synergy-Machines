@@ -25,23 +25,26 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
 
                 renderExtraSlot(graphics, 43 + 27, 8, mouseX, mouseY);
 
+                renderFakeRecipeBookButton(graphics, -20, 83 + 5 , mouseX, mouseY,
+                                x.rl(MODULE_ID,"textures/gui/container/widgets/recipe_book/gen/on.png"),
+                                x.rl(MODULE_ID,"textures/gui/container/widgets/recipe_book/gen/off.png"));
+
                 // TODO IMP : i don't like at ALL!
                 renderStaticTexture(graphics,
                                 x.rl(MODULE_ID, "textures/gui/container/widgets/small_arrow_down.png"),
-                                4 + 43, 31 - 4 - 2+1,
+                                4 + 43, 31 - 4 - 2 + 1,
                                 7, 7);
 
                 if (!menu.getSlot(FrameworkBE.ADDON_SLOT + 36).hasItem())
                         renderStaticTexture(graphics,
                                         x.rl(MODULE_ID, "textures/gui/container/widgets/addon.png"),
-                                        43 + 27-1, 8-1,
-                                        18,18);
-
+                                        43 + 27 - 1, 8 - 1,
+                                        18, 18);
 
                 if (!menu.getSlot(FrameworkBE.MACHINE_SLOTS.get(0) + 36).hasItem())
                         renderStaticTexture(graphics,
                                         x.rl(MODULE_ID, "textures/gui/container/widgets/red_cross.png"),
-                                        4 + 43, 31 - 4 - 2+1,
+                                        4 + 43, 31 - 4 - 2 + 1,
                                         7, 7);
 
                 for (var i = 0; i < FrameworkBE.MACHINE_SLOTS.size(); i++) {

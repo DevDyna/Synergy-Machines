@@ -123,6 +123,7 @@ public class PluginJEI implements IModPlugin {
                                 FrameworkScreen.class, FrameworkStepCategory.TYPE)
                                 .forEach((c, t) -> r.addRecipeClickArea(c, 176, 110, 20, 18, t));
 
+                r.addRecipeClickArea(FrameworkScreen.class, -20, 83 + 5, 20, 18, FrameworkGenCategory.TYPE);
 
         }
 
