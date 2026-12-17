@@ -1,0 +1,33 @@
+{
+  "parent": "machines:setup/framework",
+  "criteria": {
+    "craft_framework_addons": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#machines:addons"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "machines.advancement.branch.framework_addons.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "machines:cobblestone_generator_addon"
+    },
+    "title": {
+      "translate": "machines.advancement.branch.framework_addons"
+    }
+  },
+  "requirements": [
+    [
+      "craft_framework_addons"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

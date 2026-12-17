@@ -1,0 +1,32 @@
+{
+  "parent": "machines:setup/root",
+  "criteria": {
+    "craft_framework": {
+      "conditions": {
+        "items": [
+          {
+            "items": "machines:framework"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "machines.advancement.branch.framework.desc"
+    },
+    "icon": {
+      "id": "machines:framework"
+    },
+    "title": {
+      "translate": "machines.advancement.branch.framework"
+    }
+  },
+  "requirements": [
+    [
+      "craft_framework"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
