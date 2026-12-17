@@ -3,7 +3,7 @@ package com.synergy.machines.compat.jei;
 import static com.synergy.machines.Main.MODULE_ID;
 
 import java.util.List;
-
+import com.devdyna.cakesticklib.api.primitive.BigMap;
 import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.machines.*;
 import com.synergy.machines.compat.jei.categories.*;
@@ -12,6 +12,7 @@ import com.synergy.machines.init.builders.alloy_smelter.AlloySmelterScreen;
 import com.synergy.machines.init.builders.caster.CasterScreen;
 import com.synergy.machines.init.builders.compressor.CompressorScreen;
 import com.synergy.machines.init.builders.extractor.ExtractorScreen;
+import com.synergy.machines.init.builders.framework.FrameworkScreen;
 import com.synergy.machines.init.builders.furnace.ElectricFurnaceScreen;
 import com.synergy.machines.init.builders.macerator.MaceratorScreen;
 import com.synergy.machines.init.builders.melter.MelterScreen;
@@ -20,7 +21,9 @@ import com.synergy.machines.init.types.zMachines;
 import com.synergy.machines.init.types.zRecipeTypes;
 
 import mezz.jei.api.*;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.*;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.*;
 
@@ -108,26 +111,18 @@ public class PluginJEI implements IModPlugin {
         @Override
         public void registerGuiHandlers(IGuiHandlerRegistration r) {
 
-                r.addRecipeClickArea(MaceratorScreen.class, 75, 35, 22, 15,
-                                MaceratorCategory.TYPE);
+                BigMap.<Class<? extends AbstractContainerScreen<?>>, IRecipeType<RecipeHolder<?>>>of(
+                                MaceratorScreen.class, MaceratorCategory.TYPE,
+                                CompressorScreen.class, CompressorCategory.TYPE,
+                                AlloySmelterScreen.class, AlloySmelterCategory.TYPE,
+                                ElectricFurnaceScreen.class, ElectricFurnaceCategory.TYPE,
+                                ExtractorScreen.class, ExtractorCategory.TYPE,
+                                CasterScreen.class, CasterCategory.TYPE,
+                                MelterScreen.class, MelterCategory.TYPE,
+                                RockCrusherScreen.class, RockCrusherCategory.TYPE,
+                                FrameworkScreen.class, FrameworkStepCategory.TYPE)
+                                .forEach((c, t) -> r.addRecipeClickArea(c, 176, 110, 20, 18, t));
 
-                r.addRecipeClickArea(CompressorScreen.class, 75, 35, 22, 15,
-                                CompressorCategory.TYPE);
-
-                r.addRecipeClickArea(AlloySmelterScreen.class, 75, 35, 22, 15,
-                                AlloySmelterCategory.TYPE);
-
-                r.addRecipeClickArea(ElectricFurnaceScreen.class, 75, 35, 22, 15,
-                                ElectricFurnaceCategory.TYPE);
-
-                r.addRecipeClickArea(ExtractorScreen.class, 75, 35, 22, 15,
-                                ExtractorCategory.TYPE);
-                r.addRecipeClickArea(CasterScreen.class, 75, 35, 22, 15,
-                                CasterCategory.TYPE);
-                r.addRecipeClickArea(MelterScreen.class, 75, 35, 22, 15,
-                                MelterCategory.TYPE);
-                r.addRecipeClickArea(RockCrusherScreen.class, 75, 35, 22, 15,
-                                RockCrusherCategory.TYPE);
 
         }
 

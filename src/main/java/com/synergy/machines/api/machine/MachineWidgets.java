@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.devdyna.cakesticklib.api.primitive.Pos;
 import com.devdyna.cakesticklib.api.utils.ClientUtils;
+import com.devdyna.cakesticklib.api.utils.ModAddonUtil;
 import com.devdyna.cakesticklib.api.utils.StringUtil;
 import com.devdyna.cakesticklib.api.utils.TipColors;
 import com.devdyna.cakesticklib.api.utils.x;
@@ -202,6 +203,32 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                                         26, 26);
 
                 renderLargeSlotTooltip(guiGraphics, xo, yo, "slot.output.debug", mouseX, mouseY);
+
+        }
+
+        default void renderFakeRecipeBookButton(GuiGraphicsExtractor guiGraphics, int xo, int yo, int mouseX,
+                        int mouseY) {
+                renderFakeRecipeBookButton(guiGraphics, xo, yo, mouseX, mouseY,
+                                x.mcLoc("textures/gui/sprites/recipe_book/button_highlighted.png"),
+                                x.mcLoc("textures/gui/sprites/recipe_book/button.png"));
+
+        }
+
+        default void renderFakeRecipeBookButton(GuiGraphicsExtractor guiGraphics, int xo, int yo, int mouseX,
+                        int mouseY, Identifier on, Identifier off) {
+
+                var isHover = Pos.of(getLeftPos() + xo, getTopPos() + yo).setSize(20, 18).test(mouseX, mouseY);
+
+                renderStaticTexture(guiGraphics,
+                                (ModAddonUtil.checkMod("jei") ? (isHover ? on : off)
+                                                : x.rl(MODULE_ID,"textures/gui/container/widgets/recipe_book/disabled.png")),
+                                xo, yo,
+                                20, 18);
+
+                if (isHover && !ModAddonUtil.checkMod("jei"))
+                        guiGraphics.setComponentTooltipForNextFrame(getFont(),
+                                        List.of(Component.translatable(MODULE_ID + ".gui.error.missing.jei")), mouseX,
+                                        mouseY);
 
         }
 

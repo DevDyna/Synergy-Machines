@@ -163,6 +163,9 @@ public class DataLang extends LanguageProvider implements LangGenerators {
 
                 add(MODULE_ID + ".jei.alias.addon.framework", "Framework Upgrades");
 
+                add(MODULE_ID + ".gui.error.missing.jei", "This feature require JEI to work!");
+
+
         }
 
 }

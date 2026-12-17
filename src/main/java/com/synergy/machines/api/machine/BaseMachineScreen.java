@@ -118,6 +118,13 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
                 renderUpgradeSlots(guiGraphics, getUpgradeSlotsPos().getX(), getUpgradeSlotsPos().getY(), mouseX,
                                 mouseY);
 
+                renderFakeRecipeBookButton(guiGraphics, getRecipeClickPos().getX(), getRecipeClickPos().getY(),
+                                mouseX, mouseY);
+        }
+
+        public Size getRecipeClickPos() {
+                return Size.of(176, 110);
+        }
 
         public Size getUpgradeSlotsPos() {
                 return Size.of(172, 0);
