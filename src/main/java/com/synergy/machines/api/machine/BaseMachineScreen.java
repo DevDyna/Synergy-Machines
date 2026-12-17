@@ -114,7 +114,13 @@ public abstract class BaseMachineScreen<T extends BaseMachineMenu> extends BaseS
                 renderTickProgress(guiGraphics, getTickDelayPos().getX(), getTickDelayPos().getY(), mouseX, mouseY);
                 renderEnergyStorage(guiGraphics, getEnergyStoragePos().getX(), getEnergyStoragePos().getY(), mouseX,
                                 mouseY);
-                renderUpgradeSlots(guiGraphics, 172, 0, mouseX, mouseY);
+
+                renderUpgradeSlots(guiGraphics, getUpgradeSlotsPos().getX(), getUpgradeSlotsPos().getY(), mouseX,
+                                mouseY);
+
+
+        public Size getUpgradeSlotsPos() {
+                return Size.of(172, 0);
         }
 
         public boolean enableLeftLabel(int x, int y) {
