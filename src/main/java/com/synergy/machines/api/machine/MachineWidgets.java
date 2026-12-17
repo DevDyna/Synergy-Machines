@@ -261,7 +261,7 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                                 18, 72,
                                 36, 72);
 
-                                //TODO rework to use segments?
+                // TODO rework to use segments?
                 if (getMenu().getMaxEnergy() > 0 && getMenu().getEnergyStored() > 0) {
                         var slice = Math.min(72, (getMenu().getEnergyStored() * 72) / getMenu().getMaxEnergy());
                         guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
@@ -338,7 +338,8 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                         TankSegment segment,
                         boolean isDebug, boolean isOverlay) {
                 guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
-                                x.rl(MODULE_ID, "textures/gui/container/widgets/" + id + "/" + (isDebug ? "debug" : "base")
+                                x.rl(MODULE_ID, "textures/gui/container/widgets/" + id + "/"
+                                                + (isDebug ? "debug" : "base")
                                                 + ".png"),
                                 getLeftPos() + xo, getTopPos() + yo,
                                 segment.value(), (isOverlay ? 18 : 0),
@@ -401,10 +402,12 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                                                         + " mB / "
                                                         + (ClientUtils.hasShiftDown()
                                                                         ? String.valueOf(
-                                                                                        getMenu().getMaxFluidAmount(index))
+                                                                                        getMenu().getMaxFluidAmount(
+                                                                                                        index))
                                                                         : StringUtil.getFormatNoRound()
                                                                                         .format(getMenu()
-                                                                                                        .getMaxFluidAmount(index)))
+                                                                                                        .getMaxFluidAmount(
+                                                                                                                        index)))
                                                         + " mB"),
                                         Component.literal("Fluid: ")
                                                         .append(getMenu().getFluidStack(index).getHoverName())),
@@ -456,7 +459,7 @@ public interface MachineWidgets<T extends BaseMachineMenu> {
                                         8, 72,
                                         40, 72);
 
-                renderDebugSlotTooltip(graphics, mouseX, mouseY, 8, 72, xo-1, yo, List.of(
+                renderDebugSlotTooltip(graphics, mouseX, mouseY, 8, 72, xo - 1, yo, List.of(
                                 Component.translatable(MODULE_ID + ".gui.progress." + id + ".title"),
                                 Component.translatable(MODULE_ID + ".gui.progress.eta",
                                                 (remain <= 0
