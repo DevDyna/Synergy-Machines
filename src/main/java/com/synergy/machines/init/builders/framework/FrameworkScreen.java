@@ -31,6 +31,13 @@ public class FrameworkScreen extends BaseMachineScreen<FrameworkMenu> {
                                 4 + 43, 31 - 4 - 2+1,
                                 7, 7);
 
+                if (!menu.getSlot(FrameworkBE.ADDON_SLOT + 36).hasItem())
+                        renderStaticTexture(graphics,
+                                        x.rl(MODULE_ID, "textures/gui/container/widgets/addon.png"),
+                                        43 + 27-1, 8-1,
+                                        18,18);
+
+
                 if (!menu.getSlot(FrameworkBE.MACHINE_SLOTS.get(0) + 36).hasItem())
                         renderStaticTexture(graphics,
                                         x.rl(MODULE_ID, "textures/gui/container/widgets/red_cross.png"),
