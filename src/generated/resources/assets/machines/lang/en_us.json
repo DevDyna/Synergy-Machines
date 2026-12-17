@@ -82,6 +82,7 @@
   "machines.gui.button.debug.active": "Deactive debug screen vision",
   "machines.gui.button.debug.deactive": "Active debug screen vision",
   "machines.gui.energy.debug": "§cMachine energy storage",
+  "machines.gui.error.missing.jei": "This feature require JEI to work!",
   "machines.gui.fluid.debug": "§9Machine fluid storage",
   "machines.gui.inventory.debug": "§6Player inventory slots",
   "machines.gui.progress.eta": "ETA : %s",
